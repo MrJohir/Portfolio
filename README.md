@@ -259,6 +259,18 @@ flutter run -d <device-id>
 - Make sure to run `flutter build web --release` first
 - Check browser console for errors
 
+## 📄 Update CV (Direct Download)
+
+To keep the download button working with **100% direct download on web**, the CV is served as a local web asset.
+
+**Update steps:**
+1. Replace the file at `web/Johirul.pdf` with your new CV (same filename).
+2. Rebuild the web app:
+   - `flutter build web --release`
+3. Deploy the updated `build/web` folder.
+
+**Note:** Keep the filename as `Johirul.pdf` so no code changes are needed.
+
 ---
 
 **Last Updated:** December 2025  

@@ -46,9 +46,10 @@ class ServicesSection extends StatelessWidget {
         title: 'API & Real-time Systems',
         features: [
           'REST API integration',
+          'Olo Ordering API',
           'WebSockets & Socket.IO',
           'Firebase services (Auth, FCM)',
-          'Payment gateways (Stripe, SSLCommerz)',
+          'Payment gateways (Stripe, Apple Payment, SSLCommerz)',
         ],
         buttonText: 'Explore Integration',
       ),

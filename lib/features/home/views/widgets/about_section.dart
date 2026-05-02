@@ -220,7 +220,7 @@ class _ExperienceCard extends StatelessWidget {
           const _ExperienceItem(
             title: 'Flutter Developer | Team Lead',
             company: 'Softvency IT Limited',
-            period: 'Oct 2024 - Dec 2025',
+            period: 'June 2024 - Dec 2025',
             isActive: false,
           ),
           const SizedBox(height: 24),
@@ -230,7 +230,7 @@ class _ExperienceCard extends StatelessWidget {
           const _EducationItem(
             degree: 'BSc in Computer Science & Engineering',
             institution: 'Sonargaon University',
-            year: '2024',
+            year: '2025',
             grade: 'CGPA: 3.47 / 4.00',
           ),
           // const SizedBox(height: 12),

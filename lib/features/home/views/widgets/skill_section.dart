@@ -43,11 +43,9 @@ class SkillSection extends StatelessWidget {
         iconColor: AppColors.green,
         skills: [
           'REST APIs',
+          'Olo Ordering API',
           'AI Integration',
           'Firebase Services',
-          'WebSockets',
-          'Socket.IO',
-          'Google Maps',
         ],
       ),
       _SkillCategoryData(
@@ -240,17 +238,17 @@ class _AdditionalSkillsSection extends StatelessWidget {
       ),
       _AdditionalSkillData(
         category: 'Payment Integration',
-        skills: 'Stripe, SSLCommerz, Subscription Management',
+        skills: 'Apple Payment, Stripe, SSLCommerz, In-App Purchases',
         icon: Icons.payment,
       ),
       _AdditionalSkillData(
         category: 'Maps & Location',
-        skills: 'Google Maps, GPS Location, Geocoding, Live Tracking',
+        skills: 'Apple Maps, Google Maps, GPS Location, Live Location Tracking',
         icon: Icons.location_on,
       ),
       _AdditionalSkillData(
         category: 'AI Features',
-        skills: 'AI API Integration, AI Coach, Smart Recommendations',
+        skills: 'AI Integration, AI Coach, Smart Recommendations',
         icon: Icons.psychology,
       ),
       _AdditionalSkillData(

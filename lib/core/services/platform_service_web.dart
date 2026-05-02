@@ -78,7 +78,10 @@ class EmailServiceImpl implements EmailService {
 
 /// Downloads CV on web platform
 void downloadCV() {
-  html.AnchorElement(href: 'Johirul.pdf')
-    ..setAttribute('download', 'Johirul_CV.pdf')
+  // Keep the file name stable for easy updates: replace web/Johirul.pdf
+  html.AnchorElement(href: '/Johirul.pdf')
+    ..setAttribute('download', 'Md_Johirul_Islam_CV.pdf')
+    ..target = '_blank'
+    ..rel = 'noopener noreferrer'
     ..click();
 }

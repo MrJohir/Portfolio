@@ -396,7 +396,7 @@ class _ServicesLinks extends StatelessWidget {
         const SizedBox(height: 16),
         _FooterLink(text: 'Flutter App Development', onTap: () => onTap('#')),
         _FooterLink(text: 'Team Leadership', onTap: () => onTap('#')),
-        _FooterLink(text: 'API Integration', onTap: () => onTap('#')),
+        _FooterLink(text: 'AI Integration', onTap: () => onTap('#')),
         _FooterLink(text: 'App Store Deployment', onTap: () => onTap('#')),
       ],
     );
