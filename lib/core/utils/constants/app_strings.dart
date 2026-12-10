@@ -27,7 +27,7 @@ class AppStrings {
   static const String heroTitle =
       'Flutter Developer & Team Lead Building Production-Ready Mobile Apps';
   static const String heroSubtitle =
-      'Results-driven Flutter Developer with expertise in building, leading, and delivering production-grade mobile applications published on Google Play Store & Apple App Store.';
+      "Flutter Developer with 3 years of professional job experience building and delivering scalable production-grade mobile applications. Skilled in clean architecture, real-time systems, API integration, and performance optimization. Proven ability to lead teams, own full application lifecycle, and successfully publish apps on Google Play Store and Apple App Store.";
   static const String exploreGithub = 'Explore GitHub';
   static const String downloadResume = 'Download Resume';
   static const String technologiesWorkedWith = 'Technologies I Work With';

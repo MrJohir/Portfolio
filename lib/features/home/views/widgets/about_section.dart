@@ -213,14 +213,14 @@ class _ExperienceCard extends StatelessWidget {
           const _ExperienceItem(
             title: 'Mobile Application Developer (Flutter)',
             company: 'ADEVS',
-            period: 'Jan 2026 - Present',
+            period: 'January 2026 - Present',
             isActive: true,
           ),
           const SizedBox(height: 8),
           const _ExperienceItem(
             title: 'Flutter Developer | Team Lead',
             company: 'Softvency IT Limited',
-            period: 'June 2024 - Dec 2025',
+            period: 'March 2024 - December 2025',
             isActive: false,
           ),
           const SizedBox(height: 24),
@@ -230,7 +230,7 @@ class _ExperienceCard extends StatelessWidget {
           const _EducationItem(
             degree: 'BSc in Computer Science & Engineering',
             institution: 'Sonargaon University',
-            year: '2025',
+            year: '2024',
             grade: 'CGPA: 3.47 / 4.00',
           ),
           // const SizedBox(height: 12),
@@ -364,7 +364,7 @@ class _ExperienceItem extends StatelessWidget {
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Text(
-                  isActive ? 'Current' : period,
+                  isActive ? 'Current' : "Past",
                   style: AppTextStyles.small.copyWith(color: Colors.white),
                 ),
               ),
@@ -373,7 +373,12 @@ class _ExperienceItem extends StatelessWidget {
           const SizedBox(height: 4),
           Text(company, style: AppTextStyles.small),
           const SizedBox(height: 4),
-          Text(period, style: AppTextStyles.primaryAccent),
+          Text(
+            period,
+            style: AppTextStyles.primaryAccent.copyWith(
+              color: isActive ? AppColors.primary : AppColors.textLight,
+            ),
+          ),
         ],
       ),
     );

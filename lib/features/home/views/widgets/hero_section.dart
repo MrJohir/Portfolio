@@ -68,7 +68,7 @@ class HeroSection extends StatelessWidget {
               text: AppStrings.donwloadCV,
               icon: Icons.download,
               onPressed: downloadCV,
-              isPrimary: false,
+              isPrimary: true,
             ),
           ],
         ),
