@@ -116,10 +116,9 @@ class _HeroImageShowcaseState extends State<_HeroImageShowcase>
   List<String> get _showcaseImages =>
       AppImages.deepQuranImages +
       AppImages.tradeBridgeImages +
-      AppImages.giomaxImages +
+      AppImages.medConnectImages +
       AppImages.reparoImages +
       AppImages.medixImages +
-      AppImages.romanImages +
       AppImages.brainGurdImages;
 
   @override

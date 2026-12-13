@@ -1,4 +1,5 @@
 {
     "github.copilot.chat.agent.autoFix": true,
-    "github.copilot.chat.scopeSelection": true
+    "github.copilot.chat.scopeSelection": true,
+    "cmake.sourceDirectory": "D:/Project/Portfolio/windows"
 }

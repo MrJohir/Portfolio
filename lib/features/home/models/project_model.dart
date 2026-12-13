@@ -117,9 +117,9 @@ class ProjectData {
     ),
     // 3. MediConnect – Hospital Management Platform (NEW)
     ProjectModel(
-      id: 'mediconnect',
+      id: 'med connect',
       category: 'Hospital Management Platform',
-      title: 'MediConnect',
+      title: 'Med Connect',
       descriptionPoints: [
         'Built a multi-role healthcare mobile application supporting Doctors, Nurses, Clinics, and Patients.',
         'Implemented appointment booking, management, and real-time reminders.',
@@ -138,7 +138,7 @@ class ProjectData {
         'Agora RTC',
         'Secure Storage',
       ],
-      images: AppImages.giomaxImages,
+      images: AppImages.medConnectImages,
       isLive: false,
       githubUrl: '$githubBaseUrl/MediConnect',
     ),
