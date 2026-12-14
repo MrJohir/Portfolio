@@ -48,9 +48,33 @@ class Responsive {
 
   /// Get responsive horizontal padding
   static double getHorizontalPadding(BuildContext context) {
-    if (isDesktop(context)) return 24;
-    if (isTablet(context)) return 20;
-    return 16;
+    if (isLargeDesktop(context)) return 64;
+    if (isDesktop(context)) return 48;
+    if (isTablet(context)) return 32;
+    return 20;
+  }
+
+  /// Project grid column count: 3 / 2 / 1
+  static int projectCrossAxisCount(BuildContext context) {
+    final width = MediaQuery.sizeOf(context).width;
+    if (width >= 1200) return 3;
+    if (width >= 768) return 2;
+    return 1;
+  }
+
+  /// Vertical padding for major page sections
+  static double getSectionVerticalPadding(BuildContext context) {
+    if (isDesktop(context)) return 64;
+    if (isTablet(context)) return 48;
+    return 40;
+  }
+
+  /// Standard section padding (horizontal + vertical)
+  static EdgeInsets sectionPadding(BuildContext context) {
+    return EdgeInsets.symmetric(
+      horizontal: getHorizontalPadding(context),
+      vertical: getSectionVerticalPadding(context),
+    );
   }
 }
 
@@ -94,7 +118,7 @@ class ResponsiveContainer extends StatelessWidget {
     final horizontalPadding = Responsive.getHorizontalPadding(context);
     return Center(
       child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 1580),
+        constraints: const BoxConstraints(maxWidth: 1400),
         child: Padding(
           padding:
               padding ?? EdgeInsets.symmetric(horizontal: horizontalPadding),

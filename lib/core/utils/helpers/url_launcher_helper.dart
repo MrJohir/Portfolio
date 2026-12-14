@@ -112,4 +112,19 @@ class UrlLauncherHelper {
     debugPrint('GitHub Launch: $url');
     return launch(url);
   }
+
+  /// Open WhatsApp chat for a phone number (works on web + mobile)
+  /// [phoneNumber] can include +, spaces, or dashes — cleaned to digits.
+  static Future<bool> launchWhatsApp(String phoneNumber, {String? message}) async {
+    final digits = phoneNumber.replaceAll(RegExp(r'[^\d]'), '');
+    if (digits.isEmpty) return false;
+
+    final uri = Uri.https(
+      'wa.me',
+      '/$digits',
+      message == null || message.isEmpty ? null : {'text': message},
+    );
+    debugPrint('WhatsApp Launch: $uri');
+    return launch(uri.toString());
+  }
 }

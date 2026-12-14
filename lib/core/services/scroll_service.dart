@@ -12,8 +12,7 @@ class ScrollService {
   final GlobalKey homeKey = GlobalKey();
   final GlobalKey aboutKey = GlobalKey();
   final GlobalKey projectsKey = GlobalKey();
-  final GlobalKey blogKey = GlobalKey();
-  final GlobalKey servicesKey = GlobalKey();
+  final GlobalKey skillsKey = GlobalKey();
   final GlobalKey contactKey = GlobalKey();
 
   /// Scroll to a specific section with smooth animation
@@ -28,25 +27,16 @@ class ScrollService {
     }
   }
 
-  /// Scroll to home section
   void scrollToHome() => scrollToSection(homeKey);
 
-  /// Scroll to about section
   void scrollToAbout() => scrollToSection(aboutKey);
 
-  /// Scroll to projects section
   void scrollToProjects() => scrollToSection(projectsKey);
 
-  /// Scroll to skills/blog section
-  void scrollToSkills() => scrollToSection(blogKey);
+  void scrollToSkills() => scrollToSection(skillsKey);
 
-  /// Scroll to services section
-  void scrollToServices() => scrollToSection(servicesKey);
-
-  /// Scroll to contact/footer section
   void scrollToContact() => scrollToSection(contactKey);
 
-  /// Dispose the scroll controller
   void dispose() {
     scrollController.dispose();
   }

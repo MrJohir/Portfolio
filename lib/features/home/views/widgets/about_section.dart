@@ -1,259 +1,112 @@
 import 'package:flutter/material.dart';
 
-import 'package:portfolio/core/common/widgets/network_image.dart';
 import 'package:portfolio/core/utils/constants/app_colors.dart';
-import 'package:portfolio/core/utils/constants/app_images.dart';
 import 'package:portfolio/core/utils/constants/app_strings.dart';
 import 'package:portfolio/core/utils/responsive/responsive.dart';
 import 'package:portfolio/core/utils/theme/app_text_styles.dart';
 
-/// About section with portrait, description, and work experience
+/// Career section — Work Experience + Education (aligned on desktop)
 class AboutSection extends StatelessWidget {
   const AboutSection({super.key});
 
   @override
   Widget build(BuildContext context) {
     final isDesktop = Responsive.isDesktop(context);
-    final isTablet = Responsive.isTablet(context);
 
     return ResponsiveContainer(
-      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 24),
-      child: isDesktop
-          ? _buildDesktopLayout()
-          : isTablet
-          ? _buildTabletLayout()
-          : _buildMobileLayout(),
-    );
-  }
-
-  Widget _buildDesktopLayout() {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        const Expanded(child: SizedBox(height: 500, child: _PortraitCard())),
-        const SizedBox(width: 24),
-        Expanded(child: _DescriptionCard()),
-        const SizedBox(width: 24),
-        Expanded(child: _ExperienceCard()),
-      ],
-    );
-  }
-
-  Widget _buildTabletLayout() {
-    return Column(
-      children: [
-        IntrinsicHeight(
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              const Expanded(
-                child: SizedBox(height: 500, child: _PortraitCard()),
-              ),
-              const SizedBox(width: 24),
-              Expanded(child: _DescriptionCard()),
-            ],
-          ),
-        ),
-        const SizedBox(height: 24),
-        _ExperienceCard(),
-      ],
-    );
-  }
-
-  Widget _buildMobileLayout() {
-    return Column(
-      children: [
-        const SizedBox(height: 400, child: _PortraitCard()),
-        const SizedBox(height: 24),
-        _DescriptionCard(),
-        const SizedBox(height: 24),
-        _ExperienceCard(),
-      ],
-    );
-  }
-}
-
-/// Portrait card with image and overlay text
-class _PortraitCard extends StatelessWidget {
-  const _PortraitCard();
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      constraints: const BoxConstraints(minHeight: 400),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(16),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.15),
-            blurRadius: 15,
-            offset: const Offset(0, 5),
-          ),
-        ],
-      ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(16),
-        child: AppNetworkImage(imageUrl: AppImages.profile, fit: BoxFit.cover),
-      ),
-    );
-  }
-}
-
-/// Hover link with arrow
-class _HoverLink extends StatefulWidget {
-  const _HoverLink({required this.text, required this.onTap});
-
-  final String text;
-  final VoidCallback onTap;
-
-  @override
-  State<_HoverLink> createState() => _HoverLinkState();
-}
-
-class _HoverLinkState extends State<_HoverLink> {
-  bool _isHovered = false;
-
-  @override
-  Widget build(BuildContext context) {
-    return MouseRegion(
-      onEnter: (_) => setState(() => _isHovered = true),
-      onExit: (_) => setState(() => _isHovered = false),
-      cursor: SystemMouseCursors.click,
-      child: GestureDetector(
-        onTap: widget.onTap,
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              widget.text,
-              style: AppTextStyles.small.copyWith(
-                color: Colors.white.withValues(alpha: _isHovered ? 1.0 : 0.8),
-              ),
-            ),
-            const SizedBox(width: 4),
-            Icon(
-              Icons.arrow_forward,
-              size: 14,
-              color: Colors.white.withValues(alpha: _isHovered ? 1.0 : 0.8),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-/// Description card with about text
-class _DescriptionCard extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(24),
-      decoration: BoxDecoration(
-        color: AppColors.surfaceLight,
-        borderRadius: BorderRadius.circular(16),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.05),
-            blurRadius: 10,
-            offset: const Offset(0, 2),
-          ),
-        ],
-      ),
-      child: SingleChildScrollView(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(AppStrings.aboutTitle, style: AppTextStyles.sectionTitle),
-            const SizedBox(height: 8),
-            Text(
-              AppStrings.aboutPara1,
-              style: AppTextStyles.body.copyWith(height: 1.7),
-            ),
-            const SizedBox(height: 8),
-            Text(
-              AppStrings.aboutPara2,
-              style: AppTextStyles.body.copyWith(height: 1.7),
-            ),
-            const SizedBox(height: 8),
-            Text(
-              AppStrings.aboutPara3,
-              style: AppTextStyles.body.copyWith(height: 1.7),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-/// Work experience card with timeline
-class _ExperienceCard extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(24),
-      decoration: BoxDecoration(
-        color: AppColors.surfaceLight,
-        borderRadius: BorderRadius.circular(16),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.05),
-            blurRadius: 10,
-            offset: const Offset(0, 2),
-          ),
-        ],
-      ),
+      padding: Responsive.sectionPadding(context),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(AppStrings.workExperience, style: AppTextStyles.cardTitle),
-          const SizedBox(height: 16),
-          const _ExperienceItem(
-            title: 'Mobile Application Developer (Flutter)',
-            company: 'ADEVS',
-            period: 'January 2026 - Present',
-            isActive: true,
+          Text(
+            AppStrings.careerTitle,
+            style: AppTextStyles.label.copyWith(color: AppColors.primary),
           ),
           const SizedBox(height: 8),
-          const _ExperienceItem(
-            title: 'Flutter Developer | Team Lead',
-            company: 'Softvency IT Limited',
-            period: 'March 2024 - December 2025',
-            isActive: false,
+          Text(
+            '${AppStrings.workExperience} & ${AppStrings.education}',
+            style: AppTextStyles.sectionTitle,
           ),
-          const SizedBox(height: 24),
-          // Education Section
-          Text(AppStrings.education, style: AppTextStyles.cardTitle),
-          const SizedBox(height: 16),
-          const _EducationItem(
-            degree: 'BSc in Computer Science & Engineering',
-            institution: 'Sonargaon University',
-            year: '2024',
-            grade: 'CGPA: 3.47 / 4.00',
-          ),
-          // const SizedBox(height: 12),
-          // const _EducationItem(
-          //   degree: 'Higher Secondary Certificate (Science)',
-          //   institution: 'Dinajpur Board',
-          //   year: '2020',
-          //   grade: 'GPA: 4.08 / 5.00',
-          // ),
-          const SizedBox(height: 24),
-          // Certifications
-          Text(AppStrings.certifications, style: AppTextStyles.cardTitle),
-          const SizedBox(height: 16),
-          _CertificationItem(title: AppStrings.certification1),
           const SizedBox(height: 8),
-          _CertificationItem(title: AppStrings.certification2),
+          Text(AppStrings.careerSubtitle, style: AppTextStyles.bodyText),
+          const SizedBox(height: 32),
+          if (isDesktop)
+            IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: const [
+                  Expanded(child: _ExperienceColumn()),
+                  SizedBox(width: 32),
+                  Expanded(child: _EducationColumn()),
+                ],
+              ),
+            )
+          else ...[
+            const _ExperienceColumn(),
+            const SizedBox(height: 32),
+            const _EducationColumn(),
+          ],
         ],
       ),
     );
   }
 }
 
-/// Education item widget
+class _ExperienceColumn extends StatelessWidget {
+  const _ExperienceColumn();
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(AppStrings.workExperience, style: AppTextStyles.cardTitle),
+        const SizedBox(height: 16),
+        const _ExperienceItem(
+          title: AppStrings.roleAdevs,
+          company: AppStrings.companyAdevs,
+          period: AppStrings.periodAdevs,
+          isActive: true,
+        ),
+        const SizedBox(height: 14),
+        const _ExperienceItem(
+          title: AppStrings.roleSoftvency,
+          company: AppStrings.companySoftvency,
+          period: AppStrings.periodSoftvency,
+          isActive: false,
+        ),
+      ],
+    );
+  }
+}
+
+class _EducationColumn extends StatelessWidget {
+  const _EducationColumn();
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(AppStrings.education, style: AppTextStyles.cardTitle),
+        const SizedBox(height: 16),
+        const _EducationItem(
+          degree: AppStrings.bscDegree,
+          institution: AppStrings.university,
+          year: AppStrings.graduationYear,
+          grade: AppStrings.cgpa,
+        ),
+        const SizedBox(height: 24),
+        Text(AppStrings.certifications, style: AppTextStyles.cardTitle),
+        const SizedBox(height: 16),
+        const _CertificationItem(title: AppStrings.certification1),
+        const SizedBox(height: 8),
+        const _CertificationItem(title: AppStrings.certification2),
+      ],
+    );
+  }
+}
+
 class _EducationItem extends StatelessWidget {
   const _EducationItem({
     required this.degree,
@@ -270,25 +123,27 @@ class _EducationItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(12),
+      width: double.infinity,
+      padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: AppColors.primary.withValues(alpha: 0.05),
-        borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: AppColors.primary.withValues(alpha: 0.1)),
+        color: AppColors.surfaceLight,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: AppColors.borderLight),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Expanded(child: Text(degree, style: AppTextStyles.workTitle)),
+              const SizedBox(width: 8),
               Text(year, style: AppTextStyles.primaryAccent),
             ],
           ),
-          const SizedBox(height: 4),
+          const SizedBox(height: 6),
           Text(institution, style: AppTextStyles.small),
-          const SizedBox(height: 2),
+          const SizedBox(height: 4),
           Text(
             grade,
             style: AppTextStyles.small.copyWith(
@@ -302,9 +157,9 @@ class _EducationItem extends StatelessWidget {
   }
 }
 
-/// Certification item widget
 class _CertificationItem extends StatelessWidget {
   const _CertificationItem({required this.title});
+
   final String title;
 
   @override
@@ -320,7 +175,6 @@ class _CertificationItem extends StatelessWidget {
   }
 }
 
-/// Single experience item in timeline
 class _ExperienceItem extends StatelessWidget {
   const _ExperienceItem({
     required this.title,
@@ -337,26 +191,21 @@ class _ExperienceItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(16),
+      width: double.infinity,
+      padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
-        color: isActive
-            ? AppColors.primary.withValues(alpha: 0.1)
-            : AppColors.borderLight,
-        borderRadius: BorderRadius.circular(12),
-        border: Border(
-          left: BorderSide(
-            color: isActive ? AppColors.primary : AppColors.borderDark,
-            width: 3,
-          ),
-        ),
+        color: AppColors.surfaceLight,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: AppColors.borderLight),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Expanded(child: Text(title, style: AppTextStyles.workTitle)),
+              const SizedBox(width: 8),
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                 decoration: BoxDecoration(
@@ -364,21 +213,22 @@ class _ExperienceItem extends StatelessWidget {
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Text(
-                  isActive ? 'Current' : "Past",
+                  isActive ? 'Current' : 'Past',
                   style: AppTextStyles.small.copyWith(color: Colors.white),
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 4),
-          Text(company, style: AppTextStyles.small),
-          const SizedBox(height: 4),
+          const SizedBox(height: 6),
           Text(
-            period,
-            style: AppTextStyles.primaryAccent.copyWith(
-              color: isActive ? AppColors.primary : AppColors.textLight,
+            company,
+            style: AppTextStyles.body.copyWith(
+              color: AppColors.primary,
+              fontWeight: FontWeight.w600,
             ),
           ),
+          const SizedBox(height: 4),
+          Text(period, style: AppTextStyles.small),
         ],
       ),
     );

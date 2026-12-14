@@ -1,8 +1,9 @@
-import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:portfolio/core/common/widgets/brand_icons.dart';
 import 'package:portfolio/core/common/widgets/buttons.dart';
 import 'package:portfolio/core/common/widgets/network_image.dart';
 import 'package:portfolio/core/services/platform_service.dart';
+import 'package:portfolio/core/services/scroll_service.dart';
 import 'package:portfolio/core/utils/constants/app_colors.dart';
 import 'package:portfolio/core/utils/constants/app_images.dart';
 import 'package:portfolio/core/utils/constants/app_strings.dart';
@@ -10,7 +11,7 @@ import 'package:portfolio/core/utils/helpers/url_launcher_helper.dart';
 import 'package:portfolio/core/utils/responsive/responsive.dart';
 import 'package:portfolio/core/utils/theme/app_text_styles.dart';
 
-/// Hero section matching HTML design
+/// Clean hero: name, role, bio, CTAs, stats (left) + profile (right)
 class HeroSection extends StatelessWidget {
   const HeroSection({super.key});
 
@@ -19,25 +20,30 @@ class HeroSection extends StatelessWidget {
     final isDesktop = Responsive.isDesktop(context);
 
     return ResponsiveContainer(
-      padding: EdgeInsets.symmetric(horizontal: 24, vertical: 24),
-      child: isDesktop ? _buildDesktopLayout() : _buildMobileLayout(),
+      padding: Responsive.sectionPadding(context),
+      child: isDesktop ? _buildDesktopLayout(context) : _buildMobileLayout(context),
     );
   }
 
-  Widget _buildDesktopLayout() {
+  Widget _buildDesktopLayout(BuildContext context) {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
-        Expanded(child: _buildContent()),
+        Expanded(flex: 6, child: _buildContent()),
         const SizedBox(width: 48),
-        Expanded(child: _buildImage()),
+        Expanded(flex: 5, child: _buildVisual(context)),
       ],
     );
   }
 
-  Widget _buildMobileLayout() {
+  Widget _buildMobileLayout(BuildContext context) {
     return Column(
-      children: [_buildContent(), const SizedBox(height: 48), _buildImage()],
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _buildContent(),
+        const SizedBox(height: 40),
+        _buildVisual(context),
+      ],
     );
   }
 
@@ -45,306 +51,236 @@ class HeroSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // Title
-        Text(AppStrings.heroTitle, style: AppTextStyles.heroTitle),
-        const SizedBox(height: 24),
-        // Subtitle
-        ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 512),
-          child: Text(AppStrings.heroSubtitle, style: AppTextStyles.subtitle),
+        Text(
+          AppStrings.heroGreeting,
+          style: AppTextStyles.subtitle.copyWith(
+            color: AppColors.textSecondary,
+            fontWeight: FontWeight.w600,
+          ),
         ),
-        const SizedBox(height: 24),
-        // Buttons
+        const SizedBox(height: 6),
+        Text(
+          AppStrings.heroTitle,
+          style: AppTextStyles.heroTitle.copyWith(fontSize: 40),
+        ),
+        const SizedBox(height: 10),
+        Text(
+          AppStrings.heroRole.toUpperCase(),
+          style: AppTextStyles.label.copyWith(
+            color: AppColors.primary,
+            letterSpacing: 1.6,
+          ),
+        ),
+        const SizedBox(height: 20),
+        ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 540),
+          child: Text(
+            AppStrings.heroSubtitle,
+            style: AppTextStyles.body.copyWith(fontSize: 16, height: 1.65),
+          ),
+        ),
+        const SizedBox(height: 28),
         Wrap(
-          spacing: 16,
+          spacing: 12,
           runSpacing: 12,
           children: [
             PrimaryButton(
-              text: AppStrings.exploreGithub,
-              onPressed: () => UrlLauncherHelper.launchGitHub('MrJohir'),
+              text: AppStrings.viewMyWork,
+              showArrow: true,
+              onPressed: () => ScrollService.instance.scrollToProjects(),
             ),
-            // SecondaryButton(text: AppStrings.downloadProcess, onPressed: () {}),
             SmallButton(
               text: AppStrings.donwloadCV,
               icon: Icons.download,
               onPressed: downloadCV,
-              isPrimary: true,
+              isPrimary: false,
             ),
           ],
         ),
-        const SizedBox(height: 32),
-        // Technologies section
-        _buildTechnologiesSection(),
-      ],
-    );
-  }
-
-  Widget _buildTechnologiesSection() {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          AppStrings.technologiesWorkedWith.toUpperCase(),
-          style: AppTextStyles.label,
+        const SizedBox(height: 28),
+        Text(AppStrings.findMeOn, style: AppTextStyles.label),
+        const SizedBox(height: 12),
+        Row(
+          children: [
+            _SocialIcon(
+              tooltip: 'Email',
+              onTap: () =>
+                  UrlLauncherHelper.launchEmail(AppStrings.emailAddress),
+              iconBuilder: (color) => Icon(
+                Icons.email_outlined,
+                size: 18,
+                color: color,
+              ),
+            ),
+            const SizedBox(width: 10),
+            _SocialIcon(
+              tooltip: 'WhatsApp',
+              onTap: () => UrlLauncherHelper.launchWhatsApp('+8801751228824'),
+              iconBuilder: (color) => WhatsappIcon(size: 18, color: color),
+            ),
+            const SizedBox(width: 10),
+            _SocialIcon(
+              tooltip: 'GitHub',
+              onTap: () => UrlLauncherHelper.launchGitHub('MrJohir'),
+              iconBuilder: (color) => GithubIcon(size: 18, color: color),
+            ),
+          ],
         ),
-        const SizedBox(height: 16),
-        _TechLogos(),
       ],
     );
   }
 
-  Widget _buildImage() {
-    return const _HeroImageShowcase();
-  }
-}
+  Widget _buildVisual(BuildContext context) {
+    final height = Responsive.value<double>(
+      context: context,
+      mobile: 320,
+      tablet: 360,
+      desktop: 400,
+    );
 
-/// Hero image showcase with background and floating mobile screenshots
-class _HeroImageShowcase extends StatefulWidget {
-  const _HeroImageShowcase();
-
-  @override
-  State<_HeroImageShowcase> createState() => _HeroImageShowcaseState();
-}
-
-class _HeroImageShowcaseState extends State<_HeroImageShowcase>
-    with WidgetsBindingObserver {
-  late final PageController _pageController;
-  Timer? _autoSlideTimer;
-  int _currentPage = 0;
-
-  /// Get showcase images for hero section
-  List<String> get _showcaseImages =>
-      AppImages.deepQuranImages +
-      AppImages.tradeBridgeImages +
-      AppImages.medConnectImages +
-      AppImages.reparoImages +
-      AppImages.medixImages +
-      AppImages.brainGurdImages;
-
-  @override
-  void initState() {
-    super.initState();
-    WidgetsBinding.instance.addObserver(this);
-    _pageController = PageController();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) _startAutoSlide();
-    });
-  }
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    // Pre-cache ALL carousel images + background into memory.
-    // Once cached, PageView slides show instantly — no shimmer.
-    precacheNetworkImages(context, [AppImages.heroBg, ..._showcaseImages]);
-  }
-
-  @override
-  void didChangeAppLifecycleState(AppLifecycleState state) {
-    // Pause timer when app is not visible
-    if (state == AppLifecycleState.paused ||
-        state == AppLifecycleState.inactive) {
-      _stopAutoSlide();
-    } else if (state == AppLifecycleState.resumed) {
-      _startAutoSlide();
-    }
-  }
-
-  @override
-  void dispose() {
-    WidgetsBinding.instance.removeObserver(this);
-    _stopAutoSlide();
-    _pageController.dispose();
-    super.dispose();
-  }
-
-  void _stopAutoSlide() {
-    _autoSlideTimer?.cancel();
-    _autoSlideTimer = null;
-  }
-
-  void _startAutoSlide() {
-    _stopAutoSlide();
-    _autoSlideTimer = Timer.periodic(const Duration(seconds: 3), (_) {
-      _slideToNextPage();
-    });
-  }
-
-  void _slideToNextPage() {
-    // Safety checks
-    if (!mounted) {
-      _stopAutoSlide();
-      return;
-    }
-
-    try {
-      if (!_pageController.hasClients) return;
-
-      final nextPage = _currentPage + 1;
-      if (nextPage >= _showcaseImages.length) {
-        _pageController.jumpToPage(0);
-      } else {
-        _pageController.animateToPage(
-          nextPage,
-          duration: const Duration(milliseconds: 600),
-          curve: Curves.easeInOut,
-        );
-      }
-    } catch (_) {
-      // Ignore errors during hot restart/dispose
-      _stopAutoSlide();
-    }
-  }
-
-  void _onPageChanged(int index) {
-    if (mounted) {
-      setState(() => _currentPage = index);
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      height: 480,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(16),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.2),
-            blurRadius: 30,
-            offset: const Offset(0, 15),
+    return SizedBox(
+      height: height,
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          // Stats on the left — same total height as image
+          Expanded(
+            flex: 4,
+            child: Column(
+              children: const [
+                Expanded(
+                  child: _StatCard(
+                    value: AppStrings.appsPublished,
+                    label: AppStrings.appsPublishedLabel,
+                  ),
+                ),
+                SizedBox(height: 12),
+                Expanded(
+                  child: _StatCard(
+                    value: AppStrings.yearsExperience,
+                    label: AppStrings.yearsExperienceLabel,
+                  ),
+                ),
+                SizedBox(height: 12),
+                Expanded(
+                  child: _StatCard(
+                    value: AppStrings.completedApps,
+                    label: AppStrings.completedAppsLabel,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 16),
+          // Profile image on the right — matches stats column height
+          Expanded(
+            flex: 5,
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(16),
+              child: SizedBox.expand(
+                child: AppNetworkImage(
+                  imageUrl: AppImages.profile,
+                  fit: BoxFit.cover,
+                ),
+              ),
+            ),
           ),
         ],
       ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(16),
-        child: Stack(
-          children: [
-            // Background image
-            Positioned.fill(
-              child: AppNetworkImage(
-                imageUrl: AppImages.heroBg,
-                fit: BoxFit.cover,
-              ),
-            ),
-
-            // Floating mobile phone mockup with screenshots
-            Center(
-              child: Container(
-                width: 220,
-                height: 450,
-                decoration: BoxDecoration(
-                  color: Colors.black,
-                  borderRadius: BorderRadius.circular(32),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.4),
-                      blurRadius: 30,
-                      offset: const Offset(0, 20),
-                    ),
-                    BoxShadow(
-                      color: AppColors.primary.withValues(alpha: 0.3),
-                      blurRadius: 40,
-                      spreadRadius: -5,
-                    ),
-                  ],
-                ),
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(24),
-                  child: Container(
-                    padding: const EdgeInsets.all(4),
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(24),
-                      child: PageView.builder(
-                        controller: _pageController,
-                        onPageChanged: _onPageChanged,
-                        itemCount: _showcaseImages.length,
-                        itemBuilder: (context, index) {
-                          return AppNetworkImage(
-                            imageUrl: _showcaseImages[index],
-                            fit: BoxFit.cover,
-                            width: 220,
-                            height: 450,
-                          );
-                        },
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
     );
   }
 }
 
-class _TechLogos extends StatefulWidget {
-  @override
-  State<_TechLogos> createState() => _TechLogosState();
-}
+class _StatCard extends StatelessWidget {
+  const _StatCard({required this.value, required this.label});
 
-class _TechLogosState extends State<_TechLogos> {
-  bool _isHovered = false;
-
-  @override
-  Widget build(BuildContext context) {
-    return MouseRegion(
-      onEnter: (_) => setState(() => _isHovered = true),
-      onExit: (_) => setState(() => _isHovered = false),
-      child: AnimatedOpacity(
-        duration: const Duration(milliseconds: 300),
-        opacity: _isHovered ? 1.0 : 0.8,
-        child: Wrap(
-          spacing: 16,
-          runSpacing: 12,
-          children: [
-            _TechBadge(label: 'Dart', color: AppColors.blue),
-            _TechBadge(label: 'Flutter', color: AppColors.blue),
-            _TechBadge(label: 'AI Integration', color: AppColors.orange),
-            _TechBadge(label: 'Firebase', color: AppColors.orange),
-            _TechBadge(label: 'GetX', color: AppColors.purple),
-            _TechBadge(label: 'Provider', color: AppColors.purple),
-            _TechBadge(label: 'Riverpod', color: AppColors.purple),
-
-            _TechBadge(label: 'REST API', color: AppColors.green),
-            _TechBadge(label: 'Olo Ordering API', color: AppColors.green),
-            _TechBadge(label: 'WebSockets', color: AppColors.green),
-            _TechBadge(label: 'Socket.IO', color: AppColors.green),
-            _TechBadge(label: 'Agora', color: AppColors.green),
-            _TechBadge(label: 'Google Maps', color: AppColors.green),
-            _TechBadge(label: 'Apple Maps', color: AppColors.green),
-            _TechBadge(label: 'Apple Payment', color: AppColors.red),
-            _TechBadge(label: 'Stripe', color: AppColors.red),
-            _TechBadge(label: 'Local Storage', color: AppColors.red),
-            _TechBadge(label: 'Deployment', color: AppColors.red),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _TechBadge extends StatelessWidget {
-  const _TechBadge({required this.label, required this.color});
+  final String value;
   final String label;
-  final Color color;
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+      width: double.infinity,
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.1),
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: color.withValues(alpha: 0.3)),
+        color: AppColors.surfaceLight,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: AppColors.borderLight),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.04),
+            blurRadius: 10,
+            offset: const Offset(0, 4),
+          ),
+        ],
       ),
-      child: Text(
-        label,
-        style: AppTextStyles.small.copyWith(
-          color: color,
-          fontWeight: FontWeight.w600,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Text(
+            value,
+            style: AppTextStyles.cardTitle.copyWith(
+              color: AppColors.primary,
+              fontSize: 22,
+            ),
+          ),
+          const SizedBox(height: 2),
+          Text(label, style: AppTextStyles.small),
+        ],
+      ),
+    );
+  }
+}
+
+class _SocialIcon extends StatefulWidget {
+  const _SocialIcon({
+    required this.iconBuilder,
+    required this.onTap,
+    required this.tooltip,
+  });
+
+  final Widget Function(Color color) iconBuilder;
+  final VoidCallback onTap;
+  final String tooltip;
+
+  @override
+  State<_SocialIcon> createState() => _SocialIconState();
+}
+
+class _SocialIconState extends State<_SocialIcon> {
+  bool _hovered = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final color = _hovered ? AppColors.primary : AppColors.textSecondary;
+
+    return Tooltip(
+      message: widget.tooltip,
+      child: MouseRegion(
+        onEnter: (_) => setState(() => _hovered = true),
+        onExit: (_) => setState(() => _hovered = false),
+        cursor: SystemMouseCursors.click,
+        child: GestureDetector(
+          onTap: widget.onTap,
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 180),
+            width: 42,
+            height: 42,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              color: _hovered
+                  ? AppColors.primary.withValues(alpha: 0.12)
+                  : AppColors.surfaceLight,
+              borderRadius: BorderRadius.circular(10),
+              border: Border.all(
+                color: _hovered
+                    ? AppColors.primary.withValues(alpha: 0.4)
+                    : AppColors.borderLight,
+              ),
+            ),
+            child: widget.iconBuilder(color),
+          ),
         ),
       ),
     );

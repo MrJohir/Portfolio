@@ -83,15 +83,13 @@ class _FooterSectionState extends State<FooterSection> {
     return Container(
       color: AppColors.backgroundDark,
       child: ResponsiveContainer(
-        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
+        padding: Responsive.sectionPadding(context),
         child: Column(
           children: [
-            // Main Footer Content
             isDesktop
                 ? Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      // Contact Form
                       Expanded(
                         flex: 2,
                         child: _ContactForm(
@@ -105,14 +103,12 @@ class _FooterSectionState extends State<FooterSection> {
                         ),
                       ),
                       const SizedBox(width: 64),
-                      // Links Section
                       Expanded(
-                        flex: 3,
+                        flex: 2,
                         child: Row(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Expanded(child: _QuickLinks(onTap: _launchUrl)),
-                            Expanded(child: _ServicesLinks(onTap: _launchUrl)),
                             Expanded(child: _ConnectSection(onTap: _launchUrl)),
                           ],
                         ),
@@ -137,9 +133,6 @@ class _FooterSectionState extends State<FooterSection> {
                               children: [
                                 Expanded(child: _QuickLinks(onTap: _launchUrl)),
                                 Expanded(
-                                  child: _ServicesLinks(onTap: _launchUrl),
-                                ),
-                                Expanded(
                                   child: _ConnectSection(onTap: _launchUrl),
                                 ),
                               ],
@@ -149,19 +142,14 @@ class _FooterSectionState extends State<FooterSection> {
                               children: [
                                 _QuickLinks(onTap: _launchUrl),
                                 const SizedBox(height: 32),
-                                _ServicesLinks(onTap: _launchUrl),
-                                const SizedBox(height: 32),
                                 _ConnectSection(onTap: _launchUrl),
                               ],
                             ),
                     ],
                   ),
-
             const SizedBox(height: 32),
             const Divider(color: AppColors.borderDark),
             const SizedBox(height: 24),
-
-            // Bottom Footer
             isDesktop
                 ? Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -172,15 +160,7 @@ class _FooterSectionState extends State<FooterSection> {
                           color: AppColors.textDark,
                         ),
                       ),
-                      Row(
-                        children: [
-                          _FooterLink(text: 'Privacy Policy', onTap: () {}),
-                          const SizedBox(width: 24),
-                          _FooterLink(text: 'Terms of Service', onTap: () {}),
-                          const SizedBox(width: 48),
-                          const _BuiltWithFlutterBadge(),
-                        ],
-                      ),
+                      const _BuiltWithFlutterBadge(),
                     ],
                   )
                 : Column(
@@ -372,32 +352,6 @@ class _QuickLinks extends StatelessWidget {
         _FooterLink(text: 'About', onTap: scrollService.scrollToAbout),
         _FooterLink(text: 'Projects', onTap: scrollService.scrollToProjects),
         _FooterLink(text: 'Skills', onTap: scrollService.scrollToSkills),
-      ],
-    );
-  }
-}
-
-/// Services links section
-class _ServicesLinks extends StatelessWidget {
-  const _ServicesLinks({required this.onTap});
-  final Future<void> Function(String) onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          'Services',
-          style: AppTextStyles.workTitle.copyWith(
-            color: AppColors.surfaceLight,
-          ),
-        ),
-        const SizedBox(height: 16),
-        _FooterLink(text: 'Flutter App Development', onTap: () => onTap('#')),
-        _FooterLink(text: 'Team Leadership', onTap: () => onTap('#')),
-        _FooterLink(text: 'AI Integration', onTap: () => onTap('#')),
-        _FooterLink(text: 'App Store Deployment', onTap: () => onTap('#')),
       ],
     );
   }

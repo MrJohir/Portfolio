@@ -1,16 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:portfolio/core/common/widgets/nav_bar.dart';
 import 'package:portfolio/core/services/scroll_service.dart';
-import 'package:portfolio/core/utils/responsive/responsive.dart';
 import 'package:portfolio/features/home/views/widgets/about_section.dart';
 import 'package:portfolio/features/home/views/widgets/skill_section.dart';
 import 'package:portfolio/features/home/views/widgets/footer_section.dart';
 import 'package:portfolio/features/home/views/widgets/hero_section.dart';
-import 'package:portfolio/features/home/views/widgets/process_section.dart';
 import 'package:portfolio/features/home/views/widgets/my_projects_section.dart';
-import 'package:portfolio/features/home/views/widgets/services_section.dart';
 
-/// Home page screen - main portfolio landing page
+/// Home page — Hero → Skills → Projects → Experience → Contact
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
 
@@ -22,39 +19,29 @@ class _HomePageState extends State<HomePage> {
   @override
   Widget build(BuildContext context) {
     final scrollService = ScrollService.instance;
-    final isMobile = Responsive.isMobile(context);
 
     return Scaffold(
-      body: Column(
+      body: Stack(
         children: [
-          // Fixed Navigation bar at the top
-          const NavBar(),
-          // Scrollable content
-          Expanded(
-            child: SingleChildScrollView(
-              controller: scrollService.scrollController,
-              child: Column(
-                children: [
-                  // Hero section (Home)
-                  HeroSection(key: scrollService.homeKey),
-                  // About section with 3 cards
-                  AboutSection(key: scrollService.aboutKey),
-                  // Recent work section (Projects)
-                  MyProjects(key: scrollService.projectsKey),
-                  // Blog section (Skills)
-                  SkillSection(key: scrollService.blogKey),
-                  // Process section (6 steps)
-                  const ProcessSection(),
-                  // Services section
-                  ServicesSection(key: scrollService.servicesKey),
-                  // // Testimonials section
-                  // TestimonialsSection(),
-
-                  // Footer with contact form
-                  FooterSection(key: scrollService.contactKey),
-                ],
-              ),
+          SingleChildScrollView(
+            controller: scrollService.scrollController,
+            child: Column(
+              children: [
+                // Top spacer so floating nav doesn't cover hero
+                SizedBox(height: MediaQuery.paddingOf(context).top + 72),
+                HeroSection(key: scrollService.homeKey),
+                SkillSection(key: scrollService.skillsKey),
+                MyProjects(key: scrollService.projectsKey),
+                AboutSection(key: scrollService.aboutKey),
+                FooterSection(key: scrollService.contactKey),
+              ],
             ),
+          ),
+          const Positioned(
+            top: 0,
+            left: 0,
+            right: 0,
+            child: NavBar(),
           ),
         ],
       ),

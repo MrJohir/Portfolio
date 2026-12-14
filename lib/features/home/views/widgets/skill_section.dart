@@ -4,121 +4,133 @@ import 'package:portfolio/core/utils/constants/app_strings.dart';
 import 'package:portfolio/core/utils/responsive/responsive.dart';
 import 'package:portfolio/core/utils/theme/app_text_styles.dart';
 
-/// Skills section with technical expertise
+/// Single skills section — equal-height category cards
 class SkillSection extends StatelessWidget {
   const SkillSection({super.key});
+
+  static final List<_SkillCategoryData> _categories = [
+    _SkillCategoryData(
+      title: 'Languages',
+      icon: Icons.code,
+      iconColor: AppColors.blue,
+      skills: ['Dart', 'Java', 'C', 'C++'],
+    ),
+    _SkillCategoryData(
+      title: 'Flutter & Architecture',
+      icon: Icons.phone_android,
+      iconColor: AppColors.purple,
+      skills: ['Flutter', 'Clean Architecture', 'MVC', 'MVVM'],
+    ),
+    _SkillCategoryData(
+      title: 'State Management',
+      icon: Icons.sync_alt,
+      iconColor: AppColors.orange,
+      skills: ['GetX', 'Provider', 'Riverpod'],
+    ),
+    _SkillCategoryData(
+      title: 'Backend & Firebase',
+      icon: Icons.cloud,
+      iconColor: AppColors.green,
+      skills: ['REST APIs', 'Olo APIs', 'Firebase', 'Auth', 'FCM', 'Firestore'],
+    ),
+    _SkillCategoryData(
+      title: 'Real-time & AI',
+      icon: Icons.bolt,
+      iconColor: AppColors.indigo,
+      skills: ['WebSockets', 'Socket.IO', 'Agora', 'Pusher', 'AI Integration'],
+    ),
+    _SkillCategoryData(
+      title: 'Payments & Maps',
+      icon: Icons.payments_outlined,
+      iconColor: AppColors.red,
+      skills: [
+        'Stripe',
+        'Apple Pay',
+        'PayPal',
+        'IAP',
+        'Google Maps',
+        'Apple Maps',
+      ],
+    ),
+    _SkillCategoryData(
+      title: 'Auth & Storage',
+      icon: Icons.security,
+      iconColor: AppColors.blue,
+      skills: [
+        'OAuth',
+        'Social Login',
+        'Hive',
+        'Sqflite',
+        'Secure Storage',
+      ],
+    ),
+    _SkillCategoryData(
+      title: 'Tools & Deploy',
+      icon: Icons.build_circle_outlined,
+      iconColor: AppColors.primary,
+      skills: [
+        'Git',
+        'Android Studio',
+        'Xcode',
+        'Postman',
+        'Play Store',
+        'App Store',
+      ],
+    ),
+  ];
 
   @override
   Widget build(BuildContext context) {
     final isDesktop = Responsive.isDesktop(context);
     final isTablet = Responsive.isTablet(context);
+    final crossAxisCount = isDesktop ? 4 : (isTablet ? 2 : 1);
 
-    final skillCategories = [
-      _SkillCategoryData(
-        title: 'Programming Languages',
-        icon: Icons.code,
-        iconColor: AppColors.blue,
-        skills: ['Dart (OOP)', 'Java', 'C', 'C++'],
-      ),
-      _SkillCategoryData(
-        title: 'Framework & Architecture',
-        icon: Icons.architecture,
-        iconColor: AppColors.purple,
-        skills: [
-          'Flutter SDK (Mobile & Web)',
-          'MVC',
-          'MVVM',
-          'Modular Structure',
-        ],
-      ),
-      _SkillCategoryData(
-        title: 'State Management',
-        icon: Icons.sync_alt,
-        iconColor: AppColors.orange,
-        skills: ['GetX', 'Provider', ' Riverpod'],
-      ),
-      _SkillCategoryData(
-        title: 'Backend & APIs',
-        icon: Icons.cloud,
-        iconColor: AppColors.green,
-        skills: [
-          'REST APIs',
-          'Olo Ordering API',
-          'AI Integration',
-          'Firebase Services',
-        ],
-      ),
-      _SkillCategoryData(
-        title: 'Local Storage',
-        icon: Icons.storage,
-        iconColor: AppColors.red,
-        skills: [
-          'sqflite',
-          'Hive',
-          'Flutter Secure Storage',
-          'Shared Preferences',
-          'Get Storage',
-        ],
-      ),
-      _SkillCategoryData(
-        title: 'Real-Time Communication',
-        icon: Icons.chat,
-        iconColor: AppColors.indigo,
-        skills: [
-          'Socket.IO (Chat)',
-          'WebSockets',
-          'Agora (Audio & Video Call)',
-        ],
-      ),
-    ];
+    // Fixed card height so sparse cards keep empty space (equal heights)
+    final cardHeight = Responsive.value<double>(
+      context: context,
+      mobile: 168,
+      tablet: 176,
+      desktop: 184,
+    );
 
     return ResponsiveContainer(
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
+      padding: Responsive.sectionPadding(context),
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Section Header
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      AppStrings.skillsSectionTitle,
-                      style: AppTextStyles.sectionTitle,
-                    ),
-                    const SizedBox(height: 8),
-                    Text(
-                      AppStrings.skillsSectionSubtitle,
-                      style: AppTextStyles.bodyText,
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-          SizedBox(height: isDesktop ? 32 : 0),
-
-          // Skills Grid
-          GridView.builder(
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: isDesktop ? 3 : (isTablet ? 2 : 1),
-              mainAxisSpacing: 24,
-              crossAxisSpacing: 24,
-              childAspectRatio: isDesktop ? 2.2 : (isTablet ? 2.0 : 2.8),
+          Text(AppStrings.skillsSectionTitle, style: AppTextStyles.sectionTitle),
+          const SizedBox(height: 8),
+          ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 560),
+            child: Text(
+              AppStrings.skillsSectionSubtitle,
+              style: AppTextStyles.bodyText,
             ),
-            itemCount: skillCategories.length,
-            itemBuilder: (context, index) =>
-                _SkillCategoryCard(data: skillCategories[index]),
           ),
           const SizedBox(height: 32),
+          LayoutBuilder(
+            builder: (context, constraints) {
+              const gap = 16.0;
+              final width = crossAxisCount == 1
+                  ? constraints.maxWidth
+                  : (constraints.maxWidth - gap * (crossAxisCount - 1)) /
+                      crossAxisCount;
 
-          // Additional Skills
-          _AdditionalSkillsSection(),
+              return Wrap(
+                spacing: gap,
+                runSpacing: gap,
+                children: _categories
+                    .map(
+                      (category) => SizedBox(
+                        width: width,
+                        height: cardHeight,
+                        child: _SkillCategoryCard(data: category),
+                      ),
+                    )
+                    .toList(),
+              );
+            },
+          ),
         ],
       ),
     );
@@ -139,18 +151,20 @@ class _SkillCategoryData {
   final List<String> skills;
 }
 
-/// Skill category card
 class _SkillCategoryCard extends StatelessWidget {
   const _SkillCategoryCard({required this.data});
+
   final _SkillCategoryData data;
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(16),
+      width: double.infinity,
+      height: double.infinity,
+      padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
         color: AppColors.surfaceLight,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(14),
         border: Border.all(color: AppColors.borderLight),
       ),
       child: Column(
@@ -177,9 +191,10 @@ class _SkillCategoryCard extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: 14),
           Expanded(
-            child: SingleChildScrollView(
+            child: Align(
+              alignment: Alignment.topLeft,
               child: Wrap(
                 spacing: 6,
                 runSpacing: 6,
@@ -198,9 +213,9 @@ class _SkillCategoryCard extends StatelessWidget {
   }
 }
 
-/// Skill chip widget
 class _SkillChip extends StatelessWidget {
   const _SkillChip({required this.label, required this.color});
+
   final String label;
   final Color color;
 
@@ -220,116 +235,6 @@ class _SkillChip extends StatelessWidget {
           fontWeight: FontWeight.w500,
         ),
       ),
-    );
-  }
-}
-
-/// Additional skills section
-class _AdditionalSkillsSection extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    final isDesktop = Responsive.isDesktop(context);
-
-    final additionalSkills = [
-      _AdditionalSkillData(
-        category: 'Authentication',
-        skills: 'Firebase Auth, Google Login, Facebook Login, Biometric Auth',
-        icon: Icons.fingerprint,
-      ),
-      _AdditionalSkillData(
-        category: 'Payment Integration',
-        skills: 'Apple Payment, Stripe, SSLCommerz, In-App Purchases',
-        icon: Icons.payment,
-      ),
-      _AdditionalSkillData(
-        category: 'Maps & Location',
-        skills: 'Apple Maps, Google Maps, GPS Location, Live Location Tracking',
-        icon: Icons.location_on,
-      ),
-      _AdditionalSkillData(
-        category: 'AI Features',
-        skills: 'AI Integration, AI Coach, Smart Recommendations',
-        icon: Icons.psychology,
-      ),
-      _AdditionalSkillData(
-        category: 'Tools & Platforms',
-        skills: 'Android Studio, VS Code, Xcode, Git, Postman',
-        icon: Icons.build,
-      ),
-      _AdditionalSkillData(
-        category: 'Deployment',
-        skills: 'Google Play Store, Apple App Store, Version Management',
-        icon: Icons.cloud_upload,
-      ),
-    ];
-
-    return Container(
-      padding: const EdgeInsets.all(24),
-      decoration: BoxDecoration(
-        color: AppColors.primary.withValues(alpha: 0.05),
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppColors.primary.withValues(alpha: 0.1)),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text('Additional Expertise', style: AppTextStyles.cardTitle),
-          const SizedBox(height: 20),
-          Wrap(
-            spacing: 16,
-            runSpacing: 16,
-            children: additionalSkills
-                .map(
-                  (skill) => SizedBox(
-                    width: isDesktop ? 320 : double.infinity,
-                    child: _AdditionalSkillItem(data: skill),
-                  ),
-                )
-                .toList(),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _AdditionalSkillData {
-  const _AdditionalSkillData({
-    required this.category,
-    required this.skills,
-    required this.icon,
-  });
-
-  final String category;
-  final String skills;
-  final IconData icon;
-}
-
-class _AdditionalSkillItem extends StatelessWidget {
-  const _AdditionalSkillItem({required this.data});
-  final _AdditionalSkillData data;
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Icon(data.icon, color: AppColors.primary, size: 20),
-        const SizedBox(width: 12),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                data.category,
-                style: AppTextStyles.workTitle.copyWith(fontSize: 14),
-              ),
-              const SizedBox(height: 2),
-              Text(data.skills, style: AppTextStyles.small),
-            ],
-          ),
-        ),
-      ],
     );
   }
 }

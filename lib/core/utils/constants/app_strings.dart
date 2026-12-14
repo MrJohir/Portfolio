@@ -5,91 +5,81 @@ class AppStrings {
   // Brand
   static const String tagline = 'Flutter Developer';
   static const String fullName = 'Md. Johirul Islam';
-  static const String designation = 'Flutter Developer | Team Lead';
+  static const String designation =
+      'Flutter Developer | Mobile Application Specialist';
 
   // Contact Info
   static const String phoneNumber = '+880 1751-228824';
   static const String emailAddress = 'mdjohiruli826@gmail.com';
   static const String location = 'Dhaka, Bangladesh';
   static const String githubUrl = 'https://github.com/MrJohir';
-  static const String portfolioUrl = 'https://johirdev.netlify.app/';
+  static const String portfolioUrl = 'https://devjohir.netlify.app';
 
   // Navigation
   static const String home = 'Home';
   static const String about = 'About';
   static const String skills = 'Skills';
-  static const String services = 'Services';
   static const String projects = 'Projects';
   static const String contact = 'Contact';
   static const String hireMe = 'Hire Me';
 
   // Hero Section
-  static const String heroTitle =
-      'Flutter Developer & Team Lead Building Production-Ready Mobile Apps';
+  static const String heroGreeting = "Hi, I'm";
+  static const String heroTitle = 'Md. Johirul Islam';
+  static const String heroRole = 'Flutter Developer';
   static const String heroSubtitle =
-      "Flutter Developer with 3 years of professional job experience building and delivering scalable production-grade mobile applications. Skilled in clean architecture, real-time systems, API integration, and performance optimization. Proven ability to lead teams, own full application lifecycle, and successfully publish apps on Google Play Store and Apple App Store.";
+      'Flutter Developer with 3 years of experience building and delivering scalable, production-grade mobile apps published on Google Play Store and Apple App Store. Skilled in clean architecture, real-time systems, API integration, and performance optimization.';
+  static const String viewMyWork = 'View My Work';
   static const String exploreGithub = 'Explore GitHub';
   static const String downloadResume = 'Download Resume';
-  static const String technologiesWorkedWith = 'Technologies I Work With';
+  static const String donwloadCV = 'Download CV';
+  static const String findMeOn = 'Find me on';
+  static const String appsPublished = '6+ Apps';
+  static const String appsPublishedLabel = 'Published';
+  static const String yearsExperience = '3+ Years';
+  static const String yearsExperienceLabel = 'Experience';
+  static const String completedApps = '16+ Apps';
+  static const String completedAppsLabel = 'Completed';
+  static const String careerTitle = 'Career';
+  static const String careerSubtitle =
+      'Building production software at fast-moving companies.';
 
   // About Section
   static const String aboutQuote =
       'Clean code solves problems, but collaboration builds legacies.';
   static const String seeCaseStudies = 'See my projects';
-  static const String aboutTitle = 'PROFESSIONAL SUMMARY';
+  static const String aboutTitle = 'About Me';
   static const String aboutPara1 =
-      "I'm a Results-driven Flutter Developer and Team Lead with proven experience in building, leading, and delivering production-grade mobile applications published on both Google Play Store and Apple App Store.";
+      "I'm a results-driven Flutter Developer and former Team Lead who ships production apps to both Google Play and the App Store.";
   static const String aboutPara2 =
-      'Strong expertise in Flutter architecture, state management (GetX, Provider, Riverpod), API integration, and real-time systems, AI Integration. Adept at leading teams, owning application lifecycle, and shipping scalable, secure, and high-performance apps.';
+      'I own the full application lifecycle—from architecture and real-time features to store deployment—and turn complex requirements into clean, user-focused products.';
   static const String aboutPara3 =
-      'Recognized for turning complex requirements into clean, user-focused solutions. I believe in writing clean, scalable code and fostering clear communication.';
-  static const String workExperience = 'PROFESSIONAL EXPERIENCE';
+      'I believe in writing scalable code and fostering clear communication across teams.';
+  static const String workExperience = 'Work Experience';
 
   // Work Experience
-  static const String flutterTeamLead = 'Flutter Developer | Team Lead';
-  static const String companyName = 'Softvency IT Limited';
-  static const String experiencePeriod = 'October 2024 - Present';
+  static const String roleAdevs = 'Mobile Application Developer (Flutter)';
+  static const String companyAdevs = 'ADEVS';
+  static const String periodAdevs = 'January 2026 - Present';
+  static const String roleSoftvency = 'Flutter Developer & Team Lead';
+  static const String companySoftvency = 'Softvency IT Limited';
+  static const String periodSoftvency = 'March 2024 - December 2025';
 
-  // Core Competencies
-  static const String coreCompetencies = 'Core Competencies';
-  static const String technicalSkills = 'Technical Skills';
-
-  // Recent Work Section
-  static const String myProjects = 'My Projects';
-  static const String mobileAppDevelopment = 'Mobile App Development';
+  // Projects Section
+  static const String myProjects = 'Published Apps';
+  static const String projectsSubtitle =
+      'Production-grade mobile apps shipped to Google Play and App Store, plus selected case studies.';
   static const String featuredProject = 'Featured Project';
   static const String liveOnStore = 'Live on Store';
   static const String viewOnGithub = 'View on GitHub';
+  static const String viewDetails = 'Details';
+  static const String playStore = 'Play Store';
+  static const String appStore = 'App Store';
 
-  // Process Section
-  static const String processTitle = 'My Development Process';
-  static const String processSubtitle =
-      'A streamlined approach to delivering high-quality mobile applications.';
-  static const String discovery = 'Discovery';
-  static const String planning = 'Planning';
-  static const String design = 'Design';
-  static const String build = 'Build';
-  static const String test = 'Test';
-  static const String launch = 'Launch';
-  static const String explore = 'Explore';
-  static const String donwloadCV = 'Download CV';
-
-  // Services Section
-  static const String flutterAppDev = 'Flutter App Development';
-  static const String teamLeadership = 'Team Leadership';
-  static const String apiIntegration = 'API & Backend Integration';
-  static const String appStoreDeployment = 'App Store Deployment';
-
-  // Testimonials Section
-  static const String testimonialsSectionTitle = 'What My Colleagues Say';
-  static const String testimonialsSectionSubtitle =
-      'Professional references and recommendations from my network.';
-
-  // Blog Section - Skills Section
-  static const String skillsSectionTitle = 'Technical Skills & Expertise';
+  // Skills Section
+  static const String skillsSectionTitle = 'Skills & Stack';
   static const String skillsSectionSubtitle =
-      'Technologies, frameworks, and tools I use to build amazing applications.';
-  static const String viewAllSkills = 'View All Skills';
+      'A production-ready mobile stack tuned for speed, scale, and great UX.';
 
   // Footer / Contact
   static const String getInTouch = 'Get in Touch';
@@ -97,7 +87,7 @@ class AppStrings {
       "Have a project in mind? Let's discuss how I can help bring your mobile app ideas to life.";
   static const String sendMessage = 'Send Message';
   static const String copyright =
-      '© 2025 Md. Johirul Islam. All Rights Reserved.';
+      '© 2026 Md. Johirul Islam. All Rights Reserved.';
   static const String letsWorkTogether = "Let's Work Together";
   static const String contactSubtitle =
       "Let's build your next mobile application—or connect on GitHub to collaborate!";
@@ -108,8 +98,6 @@ class AppStrings {
   static const String yourEmail = 'Your Email';
   static const String writeYourText = 'Write your message here';
   static const String usefulLink = 'Useful Links';
-  static const String learn = 'Learn';
-  static const String resources = 'Resources';
   static const String allRightsReserved = 'All Rights Reserved';
   static const String designedBy = 'Developed by Md. Johirul Islam';
 
