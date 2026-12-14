@@ -72,7 +72,7 @@ $message
 
 /// Downloads CV on mobile platform using Google Drive hosted URL
 void downloadCV() async {
-  const fileId = '1MeOPdAyWXq-5jZDRLbsNuOmOG_rUNXkY';
+  const fileId = '1Qe4hZqbQeyfmAKz68dL6tyHZqhoZrpqg';
   const cvUrl = 'https://drive.google.com/uc?export=download&id=$fileId';
 
   debugPrint('CV Download: Opening $cvUrl');

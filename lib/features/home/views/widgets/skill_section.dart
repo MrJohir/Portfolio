@@ -46,8 +46,6 @@ class SkillSection extends StatelessWidget {
       skills: [
         'Stripe',
         'Apple Pay',
-        'PayPal',
-        'IAP',
         'Google Maps',
         'Apple Maps',
       ],

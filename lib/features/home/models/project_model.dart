@@ -130,7 +130,7 @@ class ProjectData {
       summary:
           'Global eSIM travel marketplace to browse and buy country/region data plans with multi-provider support.',
       descriptionPoints: [
-        'Purchase via Stripe, PayPal, and In-App Purchase with QR/SM-DP+ install flows.',
+        'Purchase and install eSIMs with QR/SM-DP+ instructions flows.',
         'Guest-first auth, usage tracking, top-ups, gift cards, and referrals.',
         'Multi-language support and real-time support chat on an Airalo-integrated reseller platform.',
       ],
@@ -138,8 +138,6 @@ class ProjectData {
         'Flutter',
         'Dart',
         'Stripe',
-        'PayPal',
-        'IAP',
         'REST API',
       ],
       images: AppImages.xSimImages,
