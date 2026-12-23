@@ -21,7 +21,9 @@ class HeroSection extends StatelessWidget {
 
     return ResponsiveContainer(
       padding: Responsive.sectionPadding(context),
-      child: isDesktop ? _buildDesktopLayout(context) : _buildMobileLayout(context),
+      child: isDesktop
+          ? _buildDesktopLayout(context)
+          : _buildMobileLayout(context),
     );
   }
 
@@ -106,11 +108,15 @@ class HeroSection extends StatelessWidget {
               tooltip: 'Email',
               onTap: () =>
                   UrlLauncherHelper.launchEmail(AppStrings.emailAddress),
-              iconBuilder: (color) => Icon(
-                Icons.email_outlined,
-                size: 18,
-                color: color,
-              ),
+              iconBuilder: (color) =>
+                  Icon(Icons.email_outlined, size: 22, color: color),
+            ),
+            const SizedBox(width: 10),
+            _SocialIcon(
+              tooltip: 'LinkedIn',
+              onTap: () =>
+                  UrlLauncherHelper.launchLinkedIn(AppStrings.linkedinUrl),
+              iconBuilder: (color) => LinkedinIcon(size: 18, color: color),
             ),
             const SizedBox(width: 10),
             _SocialIcon(

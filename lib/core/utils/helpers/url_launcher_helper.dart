@@ -6,6 +6,8 @@ import 'package:url_launcher/url_launcher.dart';
 class UrlLauncherHelper {
   UrlLauncherHelper._();
 
+  static const Set<String> _sameTabSchemes = {'mailto', 'tel', 'sms'};
+
   /// Launch any URL (https, http, tel, mailto, etc.)
   /// Works on Web, iOS, and Android
   static Future<bool> launch(String url) async {
@@ -59,10 +61,16 @@ class UrlLauncherHelper {
         }
 
         return false;
-      } else {
-        // For web, just use platformDefault
-        return await launchUrl(uri, mode: LaunchMode.platformDefault);
       }
+
+      // mailto/tel in a new tab leaves a blank Chrome page.
+      // Open those in the current tab so the mail/phone handler can take over.
+      final openInSameTab = _sameTabSchemes.contains(uri.scheme);
+      return await launchUrl(
+        uri,
+        mode: LaunchMode.platformDefault,
+        webOnlyWindowName: openInSameTab ? '_self' : '_blank',
+      );
     } catch (e) {
       debugPrint('URL Launch Error: $e');
       return false;
@@ -85,12 +93,29 @@ class UrlLauncherHelper {
     return launch(url);
   }
 
-  /// Launch email
+  /// Launch email.
+  /// On web, Gmail compose opens in a new tab so visitors can write immediately.
+  /// On other platforms, the device mail app opens through mailto.
   static Future<bool> launchEmail(
     String email, {
     String? subject,
     String? body,
   }) async {
+    final address = _emailAddress(email);
+
+    if (kIsWeb) {
+      final query = <String, String>{
+        'view': 'cm',
+        'fs': '1',
+        'to': address,
+        if (subject != null && subject.isNotEmpty) 'su': subject,
+        if (body != null && body.isNotEmpty) 'body': body,
+      };
+      final gmailUrl = Uri.https('mail.google.com', '/mail/', query).toString();
+      debugPrint('Email Launch (web): $gmailUrl');
+      return launch(gmailUrl);
+    }
+
     String url;
     if (email.startsWith('mailto:')) {
       url = email;
@@ -100,7 +125,7 @@ class UrlLauncherHelper {
         params.add('subject=${Uri.encodeComponent(subject)}');
       }
       if (body != null) params.add('body=${Uri.encodeComponent(body)}');
-      url = 'mailto:$email${params.isNotEmpty ? '?${params.join('&')}' : ''}';
+      url = 'mailto:$address${params.isNotEmpty ? '?${params.join('&')}' : ''}';
     }
     debugPrint('Email Launch: $url');
     return launch(url);
@@ -113,9 +138,22 @@ class UrlLauncherHelper {
     return launch(url);
   }
 
+  /// Launch LinkedIn profile from a full URL or username
+  static Future<bool> launchLinkedIn(String urlOrUsername) async {
+    final value = urlOrUsername.trim();
+    final url = value.startsWith('http')
+        ? value
+        : 'https://www.linkedin.com/in/$value';
+    debugPrint('LinkedIn Launch: $url');
+    return launch(url);
+  }
+
   /// Open WhatsApp chat for a phone number (works on web + mobile)
   /// [phoneNumber] can include +, spaces, or dashes — cleaned to digits.
-  static Future<bool> launchWhatsApp(String phoneNumber, {String? message}) async {
+  static Future<bool> launchWhatsApp(
+    String phoneNumber, {
+    String? message,
+  }) async {
     final digits = phoneNumber.replaceAll(RegExp(r'[^\d]'), '');
     if (digits.isEmpty) return false;
 
@@ -126,5 +164,13 @@ class UrlLauncherHelper {
     );
     debugPrint('WhatsApp Launch: $uri');
     return launch(uri.toString());
+  }
+
+  static String _emailAddress(String email) {
+    var value = email.trim();
+    if (value.startsWith('mailto:')) {
+      value = value.substring('mailto:'.length);
+    }
+    return value.split('?').first;
   }
 }

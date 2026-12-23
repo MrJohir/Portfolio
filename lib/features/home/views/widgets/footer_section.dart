@@ -137,11 +137,12 @@ class _FooterSectionState extends State<FooterSection> {
                                 ),
                               ],
                             )
-                          : Column(
+                          : Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 _QuickLinks(onTap: _launchUrl),
-                                const SizedBox(height: 32),
+                                // const SizedBox(height: 32),
                                 _ConnectSection(onTap: _launchUrl),
                               ],
                             ),
@@ -163,7 +164,9 @@ class _FooterSectionState extends State<FooterSection> {
                       const _BuiltWithFlutterBadge(),
                     ],
                   )
-                : Column(
+                : Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
                         AppStrings.copyright,
@@ -172,7 +175,7 @@ class _FooterSectionState extends State<FooterSection> {
                         ),
                         textAlign: TextAlign.center,
                       ),
-                      const SizedBox(height: 16),
+                      // const SizedBox(height: 16),
                       const _BuiltWithFlutterBadge(),
                     ],
                   ),
@@ -379,12 +382,16 @@ class _ConnectSection extends StatelessWidget {
           onTap: () => UrlLauncherHelper.launchGitHub('MrJohir'),
         ),
         _FooterLink(
+          text: 'LinkedIn',
+          onTap: () => UrlLauncherHelper.launchLinkedIn(AppStrings.linkedinUrl),
+        ),
+        _FooterLink(
           text: 'Phone: +880 1751-228824',
           onTap: () => UrlLauncherHelper.launchPhone('+8801751228824'),
         ),
         _FooterLink(
-          text: 'Email: mdjohiruli826@gmail.com',
-          onTap: () => UrlLauncherHelper.launchEmail('mdjohiruli826@gmail.com'),
+          text: 'Email: ${AppStrings.emailAddress}',
+          onTap: () => UrlLauncherHelper.launchEmail(AppStrings.emailAddress),
         ),
       ],
     );

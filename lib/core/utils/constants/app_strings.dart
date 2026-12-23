@@ -11,6 +11,7 @@ class AppStrings {
   // Contact Info
   static const String phoneNumber = '+880 1751-228824';
   static const String emailAddress = 'mdjohiruli826@gmail.com';
+  static const String linkedinUrl = 'https://www.linkedin.com/in/mrjohir';
   static const String location = 'Dhaka, Bangladesh';
   static const String githubUrl = 'https://github.com/MrJohir';
   static const String portfolioUrl = 'https://devjohir.netlify.app';
@@ -26,9 +27,9 @@ class AppStrings {
   // Hero Section
   static const String heroGreeting = "Hi, I'm";
   static const String heroTitle = 'Md. Johirul Islam';
-  static const String heroRole = 'Flutter Developer';
+  static const String heroRole = 'Mobile Application Developer';
   static const String heroSubtitle =
-      'Flutter Developer with 3 years of experience building and delivering scalable, production-grade mobile apps published on Google Play Store and Apple App Store. Skilled in clean architecture, real-time systems, API integration, and performance optimization.';
+      'Mobile Application Developer with 3 years of Professional job experience building and delivering scalable, production-grade mobile apps published on Google Play Store and Apple App Store. Skilled in clean architecture, real-time systems, API integration, and performance optimization.';
   static const String viewMyWork = 'View My Work';
   static const String exploreGithub = 'Explore GitHub';
   static const String downloadResume = 'Download Resume';
