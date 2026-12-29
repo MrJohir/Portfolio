@@ -95,14 +95,15 @@ class _ProjectCardState extends State<_ProjectCard> {
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
             color: _hovered
-                ? AppColors.primary.withValues(alpha: 0.35)
+                ? AppColors.primary.withValues(alpha:1.0)
                 : AppColors.borderLight,
+                // width: _hovered ? 2.0 : 0.0,
           ),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withValues(alpha: _hovered ? 0.1 : 0.04),
-              blurRadius: _hovered ? 20 : 10,
-              offset: Offset(0, _hovered ? 8 : 3),
+              color: Colors.black.withValues(alpha: _hovered ? 1.0 : 0.1),
+              blurRadius: _hovered ? 10 : 0,
+              offset: Offset(5, 5),
             ),
           ],
         ),

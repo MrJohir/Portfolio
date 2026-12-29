@@ -95,7 +95,6 @@ class HeroSection extends StatelessWidget {
               text: AppStrings.donwloadCV,
               icon: Icons.download,
               onPressed: downloadCV,
-              isPrimary: false,
             ),
           ],
         ),
@@ -284,6 +283,19 @@ class _SocialIconState extends State<_SocialIcon> {
                     ? AppColors.primary.withValues(alpha: 0.4)
                     : AppColors.borderLight,
               ),
+              //   border: Border.all(
+          //   color: _isHovered
+          //       ? AppColors.primary.withValues(alpha:1.0)
+          //       : AppColors.borderLight,
+          //       // width: _hovered ? 2.0 : 0.0,
+          // ),
+            boxShadow: [
+            BoxShadow(
+              // color: AppColors.primary.withValues(alpha: _hovered ? 1.0 : 0.2),
+              blurRadius: _hovered ? 10 : 0,
+              offset: Offset(5, 5),
+            ),
+          ],
             ),
             child: widget.iconBuilder(color),
           ),

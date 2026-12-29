@@ -10,69 +10,97 @@ class SkillSection extends StatelessWidget {
 
   static final List<_SkillCategoryData> _categories = [
     _SkillCategoryData(
-      title: 'Languages',
+      title: 'Programming Languages',
       icon: Icons.code,
       iconColor: AppColors.blue,
-      skills: ['Dart', 'Java', 'C', 'C++'],
+      skills: ['Dart', 'Kotlin', 'Swift', 'Java', 'C', 'C++'],
     ),
     _SkillCategoryData(
-      title: 'Flutter & Architecture',
+      title: 'Mobile Development',
       icon: Icons.phone_android,
       iconColor: AppColors.purple,
-      skills: ['Flutter', 'Clean Architecture', 'MVC', 'MVVM'],
+      skills: ['Flutter', 'Flutter SDK', 'Native', 'Android SDK', 'iOS SDK'],
     ),
     _SkillCategoryData(
-      title: 'State Management',
+      title: 'Architecture & Design Patterns',
       icon: Icons.sync_alt,
       iconColor: AppColors.orange,
-      skills: ['GetX', 'Provider', 'Riverpod'],
+      skills: [
+        'SOLID Principles',
+        'MVVM',
+        'MVC',
+        'Clean Architecture',
+        'Repository Pattern',
+      ],
     ),
     _SkillCategoryData(
-      title: 'Backend & Firebase',
+      title: 'State Management & Local Storage',
       icon: Icons.cloud,
       iconColor: AppColors.green,
-      skills: ['REST APIs', 'Olo APIs', 'Firebase', 'Auth', 'FCM', 'Firestore'],
+      skills: [
+        'GetX',
+        'Provider',
+        'Riverpod',
+        'Sqflite',
+        'Shared Preferences',
+        'Secure Storage',
+        'Hive',
+      ],
     ),
     _SkillCategoryData(
-      title: 'Real-time & AI',
+      title: 'REST APIs & Firebase',
       icon: Icons.bolt,
       iconColor: AppColors.indigo,
-      skills: ['WebSockets', 'Socket.IO', 'Agora', 'Pusher', 'AI Integration'],
+      skills: [
+        'REST APIs',
+        'Olo Ordering API',
+        'Firebase',
+        'Crashlytics',
+        'Complex JSON Handling',
+      ],
     ),
     _SkillCategoryData(
-      title: 'Payments & Maps',
+      title: 'Real-time & AI Integrations',
       icon: Icons.payments_outlined,
       iconColor: AppColors.red,
       skills: [
-        'Stripe',
-        'Apple Pay',
-        'Google Maps',
-        'Apple Maps',
+        'WebSockets',
+        'Socket.IO',
+        'Agora RTC',
+        'AI Integration',
+        'iOS Live Activities',
+        'Pusher',
       ],
     ),
     _SkillCategoryData(
-      title: 'Auth & Storage',
+      title: 'Payments & Authentication',
       icon: Icons.security,
       iconColor: AppColors.blue,
       skills: [
-        'OAuth',
+        'Stripe',
+        'SSLCommerz',
+        'Apple Pay',
+        'In-App Purchase',
         'Social Login',
-        'Hive',
-        'Sqflite',
-        'Secure Storage',
+        'Apple Login',
+        // 'Google & Apple Maps',
       ],
     ),
     _SkillCategoryData(
-      title: 'Tools & Deploy',
+      title: 'Tools, Deployment & Others',
       icon: Icons.build_circle_outlined,
       iconColor: AppColors.primary,
       skills: [
         'Git',
-        'Android Studio',
+        'GitHub',
+        // 'Android Studio',
         'Xcode',
-        'Postman',
+        // 'VS Code',
         'Play Store',
         'App Store',
+        'Sentry',
+        // 'Klaviyo',
+        'Google & Apple Maps',
       ],
     ),
   ];
@@ -96,7 +124,10 @@ class SkillSection extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(AppStrings.skillsSectionTitle, style: AppTextStyles.sectionTitle),
+          Text(
+            AppStrings.skillsSectionTitle,
+            style: AppTextStyles.sectionTitle,
+          ),
           const SizedBox(height: 8),
           ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 560),
@@ -112,7 +143,7 @@ class SkillSection extends StatelessWidget {
               final width = crossAxisCount == 1
                   ? constraints.maxWidth
                   : (constraints.maxWidth - gap * (crossAxisCount - 1)) /
-                      crossAxisCount;
+                        crossAxisCount;
 
               return Wrap(
                 spacing: gap,
@@ -159,11 +190,17 @@ class _SkillCategoryCard extends StatelessWidget {
     return Container(
       width: double.infinity,
       height: double.infinity,
-      padding: const EdgeInsets.all(18),
+      padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: AppColors.surfaceLight,
         borderRadius: BorderRadius.circular(14),
         border: Border.all(color: AppColors.borderLight),
+        boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(alpha: 0.1),
+              offset: Offset(5, 5),
+            ),
+          ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -178,13 +215,13 @@ class _SkillCategoryCard extends StatelessWidget {
                 ),
                 child: Icon(data.icon, color: data.iconColor, size: 18),
               ),
-              const SizedBox(width: 10),
+              const SizedBox(width: 8),
               Expanded(
                 child: Text(
                   data.title,
                   style: AppTextStyles.workTitle.copyWith(fontSize: 14),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
+                  // maxLines: 2,
+                  // overflow: TextOverflow.ellipsis,
                 ),
               ),
             ],

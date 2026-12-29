@@ -41,6 +41,19 @@ class _PrimaryButtonState extends State<PrimaryButton> {
           decoration: BoxDecoration(
             color: _isHovered ? AppColors.primaryHover : AppColors.primary,
             borderRadius: BorderRadius.circular(8),
+          //   border: Border.all(
+          //   color: _isHovered
+          //       ? AppColors.primary.withValues(alpha:1.0)
+          //       : AppColors.borderLight,
+          //       // width: _hovered ? 2.0 : 0.0,
+          // ),
+            boxShadow: [
+            BoxShadow(
+              color: AppColors.primary.withValues(alpha: _isHovered ? 1.0 : 0.2),
+              blurRadius: _isHovered ? 10 : 0,
+              offset: Offset(5, 5),
+            ),
+          ],
           ),
           child: Row(
             mainAxisSize: widget.isFullWidth
@@ -82,13 +95,11 @@ class SmallButton extends StatefulWidget {
     required this.text,
     required this.onPressed,
     this.icon,
-    this.isPrimary = true,
   });
 
   final String text;
   final VoidCallback onPressed;
   final IconData? icon;
-  final bool isPrimary;
 
   @override
   State<SmallButton> createState() => _SmallButtonState();
@@ -109,13 +120,19 @@ class _SmallButtonState extends State<SmallButton> {
           duration: const Duration(milliseconds: 200),
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
           decoration: BoxDecoration(
-            color: widget.isPrimary
-                ? (_isHovered ? Colors.black : const Color(0xFF1F2937))
-                : (_isHovered ? AppColors.cardLight : Colors.transparent),
+            color: AppColors.backgroundDark,
             borderRadius: BorderRadius.circular(6),
-            border: widget.isPrimary
-                ? null
-                : Border.all(color: AppColors.borderLight),
+          //   border: Border.all(
+          //   color:  AppColors.primaryHover,
+          //       // width: _hovered ? 2.0 : 0.0,
+          // ),
+            boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(alpha: _isHovered ? 1.0 : 0.2),
+              blurRadius: _isHovered ? 10 : 0,
+              offset: Offset(5, 5),
+            ),
+          ],
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
@@ -123,9 +140,7 @@ class _SmallButtonState extends State<SmallButton> {
               Text(
                 widget.text,
                 style: AppTextStyles.button.copyWith(
-                  color: widget.isPrimary
-                      ? Colors.white
-                      : AppColors.textSecondary,
+                  color: Colors.white,
                   fontWeight: FontWeight.w500,
                 ),
               ),
@@ -133,9 +148,7 @@ class _SmallButtonState extends State<SmallButton> {
                 const SizedBox(width: 6),
                 Icon(
                   widget.icon,
-                  color: widget.isPrimary
-                      ? Colors.white
-                      : AppColors.textSecondary,
+                  color: Colors.white,
                   size: 14,
                 ),
               ],

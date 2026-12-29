@@ -7,7 +7,7 @@ class Responsive {
   // Breakpoints matching Tailwind CSS
   static const double mobileBreakpoint = 640;
   static const double tabletBreakpoint = 768;
-  static const double desktopBreakpoint = 1024;
+  static const double desktopBreakpoint = 1200;
   static const double largeDesktopBreakpoint = 1280;
 
   /// Check if current screen is mobile

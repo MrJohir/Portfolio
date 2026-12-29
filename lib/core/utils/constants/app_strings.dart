@@ -27,7 +27,7 @@ class AppStrings {
   // Hero Section
   static const String heroGreeting = "Hi, I'm";
   static const String heroTitle = 'Md. Johirul Islam';
-  static const String heroRole = 'Mobile Application Developer';
+  static const String heroRole = 'Mobile Application Developer | Flutter Specialist';
   static const String heroSubtitle =
       'Mobile Application Developer with 3 years of Professional job experience building and delivering scalable, production-grade mobile apps published on Google Play Store and Apple App Store. Skilled in clean architecture, real-time systems, API integration, and performance optimization.';
   static const String viewMyWork = 'View My Work';
