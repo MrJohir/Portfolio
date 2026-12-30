@@ -11,6 +11,7 @@ class PrimaryButton extends StatefulWidget {
     this.icon,
     this.isFullWidth = false,
     this.showArrow = false,
+    this.isHover = false,
   });
 
   final String text;
@@ -18,6 +19,7 @@ class PrimaryButton extends StatefulWidget {
   final IconData? icon;
   final bool isFullWidth;
   final bool showArrow;
+  final bool isHover;
 
   @override
   State<PrimaryButton> createState() => _PrimaryButtonState();
@@ -33,7 +35,7 @@ class _PrimaryButtonState extends State<PrimaryButton> {
       onExit: (_) => setState(() => _isHovered = false),
       cursor: SystemMouseCursors.click,
       child: GestureDetector(
-        onTap: widget.onPressed,
+        onTap:  widget.onPressed,
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 200),
           width: widget.isFullWidth ? double.infinity : null,
@@ -50,7 +52,7 @@ class _PrimaryButtonState extends State<PrimaryButton> {
             boxShadow: [
             BoxShadow(
               color: AppColors.primary.withValues(alpha: _isHovered ? 1.0 : 0.2),
-              blurRadius: _isHovered ? 10 : 0,
+              blurRadius: _isHovered ? 8 : 0,
               offset: Offset(5, 5),
             ),
           ],
@@ -129,7 +131,7 @@ class _SmallButtonState extends State<SmallButton> {
             boxShadow: [
             BoxShadow(
               color: Colors.black.withValues(alpha: _isHovered ? 1.0 : 0.2),
-              blurRadius: _isHovered ? 10 : 0,
+              blurRadius: _isHovered ? 8 : 0,
               offset: Offset(5, 5),
             ),
           ],

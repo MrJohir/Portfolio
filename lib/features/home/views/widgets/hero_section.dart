@@ -180,12 +180,26 @@ class HeroSection extends StatelessWidget {
           // Profile image on the right — matches stats column height
           Expanded(
             flex: 5,
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(16),
-              child: SizedBox.expand(
-                child: AppNetworkImage(
-                  imageUrl: AppImages.profile,
-                  fit: BoxFit.cover,
+            child: Container(
+              decoration: BoxDecoration(
+                // color: AppColors.surfaceLight,
+                borderRadius: BorderRadius.circular(16),
+                // border: Border.all(color: AppColors.borderLight),
+                boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withValues(alpha: 0.22),
+                      // blurRadius: 2,
+                      offset: const Offset(5, 5),
+                    ),
+                  ],
+              ),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(16),
+                child: SizedBox.expand(
+                  child: AppNetworkImage(
+                    imageUrl: AppImages.profile,
+                    fit: BoxFit.cover,
+                  ),
                 ),
               ),
             ),
@@ -214,8 +228,8 @@ class _StatCard extends StatelessWidget {
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.04),
-            blurRadius: 10,
-            offset: const Offset(0, 4),
+            // blurRadius: 50,
+            offset: const Offset(5, 5),
           ),
         ],
       ),

@@ -273,6 +273,7 @@ class _ContactForm extends StatelessWidget {
                   onPressed: onSubmit,
                   showArrow: true,
                   isFullWidth: true,
+                  isHover: false,
                 ),
         ],
       ),

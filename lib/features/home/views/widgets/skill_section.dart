@@ -260,8 +260,16 @@ class _SkillChip extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
       decoration: BoxDecoration(
         color: color.withValues(alpha: 0.08),
-        borderRadius: BorderRadius.circular(6),
+        borderRadius: BorderRadius.circular(16),
         border: Border.all(color: color.withValues(alpha: 0.2)),
+        // boxShadow: [
+        //     BoxShadow(
+        //       // color: color.withValues(alpha: 0.2),
+        //       blurRadius: 5,
+        //       color: Colors.black.withValues(alpha: 0.1),
+        //       offset: Offset(5, 5),
+        //     ),
+        //   ],
       ),
       child: Text(
         label,

@@ -129,6 +129,12 @@ class _EducationItem extends StatelessWidget {
         color: AppColors.surfaceLight,
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: AppColors.borderLight),
+        boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(alpha: 0.1),
+              offset: Offset(5, 5),
+            ),
+          ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -197,6 +203,12 @@ class _ExperienceItem extends StatelessWidget {
         color: AppColors.surfaceLight,
         borderRadius: BorderRadius.circular(14),
         border: Border.all(color: AppColors.borderLight),
+        boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(alpha: 0.1),
+              offset: Offset(5, 5),
+            ),
+          ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -211,6 +223,7 @@ class _ExperienceItem extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: isActive ? AppColors.primary : AppColors.textLight,
                   borderRadius: BorderRadius.circular(12),
+                  
                 ),
                 child: Text(
                   isActive ? 'Current' : 'Past',

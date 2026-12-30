@@ -2,11 +2,12 @@
 
 # 👋 Hi, I'm Md. Johirul Islam
 
-### Flutter Developer | Mobile Application Specialist
+### Mobile Application Developer | Flutter Specialist
 
 <p>
   <a href="https://devjohir.netlify.app"><img src="https://img.shields.io/badge/Portfolio-Visit_Now-2563EB?style=for-the-badge&logo=google-chrome&logoColor=white" alt="Portfolio"/></a>
   <a href="https://github.com/MrJohir"><img src="https://img.shields.io/badge/GitHub-MrJohir-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/></a>
+  <a href="https://www.linkedin.com/in/mrjohir"><img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
   <a href="mailto:mdjohiruli826@gmail.com"><img src="https://img.shields.io/badge/Email-Contact_Me-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"/></a>
 </p>
 
@@ -22,14 +23,14 @@
 
 ## 🚀 About Me
 
-I am a **results-driven Flutter Developer** and former **Team Lead** with **3+ years of experience** building and delivering scalable, production-grade mobile applications.
+I am a **Mobile Application Developer** with **3 years of professional job experience** building and delivering scalable, production-grade mobile apps published on **Google Play Store** and **Apple App Store**. I am also a former **Team Lead**, and I specialize in Flutter.
 
-- 📱 Published apps on **Google Play Store** and **Apple App Store**
-- 🧱 Experienced in **Clean Architecture**, MVC, MVVM, and scalable app design
-- ⚡ Building real-time systems with WebSockets, Socket.IO, Pusher, and Agora
-- 🔌 Skilled in REST/Olo API integration, Firebase, authentication, and payments
-- 🎯 Focused on clean code, performance, maintainability, and great user experiences
-- 🤝 Experienced in team leadership, collaboration, and the complete app lifecycle
+- 📱 Ship production apps to both **Google Play** and the **App Store**
+- 🧱 Own the full application lifecycle — from architecture and real-time features to store deployment
+- ⚡ Skilled in **clean architecture**, real-time systems, API integration, and performance optimization
+- 🔌 Build with REST APIs, Olo Ordering API, Firebase, payments, maps, and third-party services
+- 🎯 Turn complex requirements into clean, user-focused products
+- 🤝 Write scalable code and keep communication clear across teams
 
 > **"Clean code solves problems, but collaboration builds legacies."**
 
@@ -41,17 +42,21 @@ I am a **results-driven Flutter Developer** and former **Team Lead** with **3+ y
 
 | 6+ Apps Published | 3+ Years Experience | 16+ Apps Completed |
 |:-----------------:|:-------------------:|:------------------:|
-| Google Play & App Store | Flutter & Mobile Development | Production-ready solutions |
+| Google Play & App Store | Mobile Application Development | Production-ready solutions |
 
 </div>
 
 ---
 
-## 🛠️ Skills & Technology Stack
+## 🛠️ Skills & Stack
 
-### Languages
+A production-ready mobile stack tuned for speed, scale, and great UX.
+
+### Programming Languages
 
 ![Dart](https://img.shields.io/badge/Dart-0175C2?style=for-the-badge&logo=dart&logoColor=white)
+![Kotlin](https://img.shields.io/badge/Kotlin-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)
+![Swift](https://img.shields.io/badge/Swift-F05138?style=for-the-badge&logo=swift&logoColor=white)
 ![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
 ![C](https://img.shields.io/badge/C-A8B9CC?style=for-the-badge&logo=c&logoColor=black)
 ![C++](https://img.shields.io/badge/C++-00599C?style=for-the-badge&logo=cplusplus&logoColor=white)
@@ -59,38 +64,64 @@ I am a **results-driven Flutter Developer** and former **Team Lead** with **3+ y
 ### Mobile Development
 
 ![Flutter](https://img.shields.io/badge/Flutter-02569B?style=for-the-badge&logo=flutter&logoColor=white)
+![Flutter SDK](https://img.shields.io/badge/Flutter_SDK-02569B?style=for-the-badge&logo=flutter&logoColor=white)
+![Native](https://img.shields.io/badge/Native-111827?style=for-the-badge)
+![Android SDK](https://img.shields.io/badge/Android_SDK-3DDC84?style=for-the-badge&logo=android&logoColor=white)
+![iOS SDK](https://img.shields.io/badge/iOS_SDK-000000?style=for-the-badge&logo=apple&logoColor=white)
+
+### Architecture & Design Patterns
+
+![SOLID Principles](https://img.shields.io/badge/SOLID_Principles-2563EB?style=for-the-badge)
+![MVVM](https://img.shields.io/badge/MVVM-4F46E5?style=for-the-badge)
+![MVC](https://img.shields.io/badge/MVC-4338CA?style=for-the-badge)
+![Clean Architecture](https://img.shields.io/badge/Clean_Architecture-2563EB?style=for-the-badge)
+![Repository Pattern](https://img.shields.io/badge/Repository_Pattern-1D4ED8?style=for-the-badge)
+
+### State Management & Local Storage
+
 ![GetX](https://img.shields.io/badge/GetX-8A2BE2?style=for-the-badge)
 ![Provider](https://img.shields.io/badge/Provider-02569B?style=for-the-badge)
 ![Riverpod](https://img.shields.io/badge/Riverpod-00B9FF?style=for-the-badge)
-![Clean Architecture](https://img.shields.io/badge/Clean_Architecture-2563EB?style=for-the-badge)
-![MVVM](https://img.shields.io/badge/MVVM-4F46E5?style=for-the-badge)
+![Sqflite](https://img.shields.io/badge/Sqflite-003B57?style=for-the-badge&logo=sqlite&logoColor=white)
+![Shared Preferences](https://img.shields.io/badge/Shared_Preferences-02569B?style=for-the-badge)
+![Secure Storage](https://img.shields.io/badge/Secure_Storage-111827?style=for-the-badge)
+![Hive](https://img.shields.io/badge/Hive-FF8C00?style=for-the-badge)
 
-### Backend, Firebase & APIs
+### REST APIs & Firebase
 
+![REST APIs](https://img.shields.io/badge/REST_APIs-009688?style=for-the-badge&logo=fastapi&logoColor=white)
+![Olo Ordering API](https://img.shields.io/badge/Olo_Ordering_API-E85D04?style=for-the-badge)
 ![Firebase](https://img.shields.io/badge/Firebase-FFCA28?style=for-the-badge&logo=firebase&logoColor=black)
-![REST API](https://img.shields.io/badge/REST_API-009688?style=for-the-badge&logo=fastapi&logoColor=white)
-![Firestore](https://img.shields.io/badge/Firestore-FFCA28?style=for-the-badge&logo=firebase&logoColor=black)
-![FCM](https://img.shields.io/badge/FCM-FFCA28?style=for-the-badge&logo=firebase&logoColor=black)
-![OAuth](https://img.shields.io/badge/OAuth-EB5424?style=for-the-badge&logo=auth0&logoColor=white)
+![Crashlytics](https://img.shields.io/badge/Crashlytics-FFCA28?style=for-the-badge&logo=firebase&logoColor=black)
+![Complex JSON Handling](https://img.shields.io/badge/Complex_JSON_Handling-334155?style=for-the-badge)
 
-### Real-time, Payments & Services
+### Real-time & AI Integrations
 
-![WebSocket](https://img.shields.io/badge/WebSocket-010101?style=for-the-badge&logo=socketdotio&logoColor=white)
+![WebSockets](https://img.shields.io/badge/WebSockets-010101?style=for-the-badge&logo=socketdotio&logoColor=white)
 ![Socket.IO](https://img.shields.io/badge/Socket.IO-010101?style=for-the-badge&logo=socketdotio&logoColor=white)
-![Agora](https://img.shields.io/badge/Agora-099DFD?style=for-the-badge)
+![Agora RTC](https://img.shields.io/badge/Agora_RTC-099DFD?style=for-the-badge)
+![AI Integration](https://img.shields.io/badge/AI_Integration-412991?style=for-the-badge&logo=openai&logoColor=white)
+![iOS Live Activities](https://img.shields.io/badge/iOS_Live_Activities-000000?style=for-the-badge&logo=apple&logoColor=white)
 ![Pusher](https://img.shields.io/badge/Pusher-300D4F?style=for-the-badge)
-![Stripe](https://img.shields.io/badge/Stripe-635BFF?style=for-the-badge&logo=stripe&logoColor=white)
-![Google Maps](https://img.shields.io/badge/Google_Maps-4285F4?style=for-the-badge&logo=googlemaps&logoColor=white)
 
-### Tools & Deployment
+### Payments & Authentication
+
+![Stripe](https://img.shields.io/badge/Stripe-635BFF?style=for-the-badge&logo=stripe&logoColor=white)
+![SSLCommerz](https://img.shields.io/badge/SSLCommerz-1B4F72?style=for-the-badge)
+![Apple Pay](https://img.shields.io/badge/Apple_Pay-000000?style=for-the-badge&logo=applepay&logoColor=white)
+![In-App Purchase](https://img.shields.io/badge/In--App_Purchase-0D96F6?style=for-the-badge)
+![Social Login](https://img.shields.io/badge/Social_Login-4285F4?style=for-the-badge)
+![Apple Login](https://img.shields.io/badge/Apple_Login-000000?style=for-the-badge&logo=apple&logoColor=white)
+
+### Tools, Deployment & Others
 
 ![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
 ![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)
-![Android Studio](https://img.shields.io/badge/Android_Studio-3DDC84?style=for-the-badge&logo=androidstudio&logoColor=white)
 ![Xcode](https://img.shields.io/badge/Xcode-147EFB?style=for-the-badge&logo=xcode&logoColor=white)
-![Postman](https://img.shields.io/badge/Postman-FF6C37?style=for-the-badge&logo=postman&logoColor=white)
-![Google Play](https://img.shields.io/badge/Google_Play-414141?style=for-the-badge&logo=googleplay&logoColor=white)
+![Play Store](https://img.shields.io/badge/Play_Store-414141?style=for-the-badge&logo=googleplay&logoColor=white)
 ![App Store](https://img.shields.io/badge/App_Store-0D96F6?style=for-the-badge&logo=appstore&logoColor=white)
+![Sentry](https://img.shields.io/badge/Sentry-362D59?style=for-the-badge&logo=sentry&logoColor=white)
+![Google & Apple Maps](https://img.shields.io/badge/Google_%26_Apple_Maps-4285F4?style=for-the-badge&logo=googlemaps&logoColor=white)
 
 ---
 
@@ -114,70 +145,71 @@ I am a **results-driven Flutter Developer** and former **Team Lead** with **3+ y
 
 ---
 
-## 📱 Featured Projects
+## 📱 Published Apps
+
+Production-grade mobile apps shipped to Google Play and App Store, plus selected case studies.
 
 ### 🍕 Crust Pizza Co.
 
-Food ordering app with Olo Ordering and Auth, customizable baskets, Apple Pay, gift cards, split payments, loyalty rewards, live order tracking, and iOS Live Activities.
+Food ordering app with Olo Ordering & Auth, customizable baskets, and pickup, delivery, and curbside checkout. Includes Apple Pay, gift cards, split payments, loyalty rewards, live order tracking, and iOS Live Activities.
 
-**Stack:** Flutter · Dart · Olo API · Apple Pay · Pusher · Live Activities
+**Stack:** Flutter · Olo API · Apple Pay · Pusher · Live Activities
 
 [![Portfolio](https://img.shields.io/badge/Portfolio-View_Details-2563EB?style=flat-square&logo=google-chrome&logoColor=white)](https://devjohir.netlify.app)
 
 ### 🕌 Deep Quran
 
-Production-ready Quran app with reading, audio recitation, bookmarks, search, Tafsir, gamification, Firebase, and subscription payments.
+Production-ready Islamic app for Quran reading, memorization, audio recitation, and gamified spiritual growth, with Firebase Auth, Google Login, and subscription payments.
 
-**Stack:** Flutter · Dart · GetX · Firebase · sqflite · FCM
+**Stack:** Flutter · GetX · Firebase · sqflite · Google Login
 
 [![Google Play](https://img.shields.io/badge/Google_Play-414141?style=flat-square&logo=googleplay&logoColor=white)](https://play.google.com/store/apps/details?id=com.deepquran.app)
 
 ### 💪 Macrofit Online
 
-Health and fitness dashboard for progress tracking, nutrition planning, workouts, coach video chat, and subscription management.
+Health and fitness dashboard for tracking progress, nutrition planning, workouts, coach chat, video calls, in-app purchases, and Stripe subscriptions.
 
-**Stack:** Flutter · Dart · GetX · Firebase · Video Call
+**Stack:** Flutter · GetX · Chat · Video Call · In App Purchase · Stripe · Firebase
 
 [![Google Play](https://img.shields.io/badge/Google_Play-414141?style=flat-square&logo=googleplay&logoColor=white)](https://play.google.com/store/apps/details?id=com.macrofitApp.online)
 [![App Store](https://img.shields.io/badge/App_Store-0D96F6?style=flat-square&logo=appstore&logoColor=white)](https://apps.apple.com/us/app/macrofit-online/id1622981560)
 
 ### 🌍 xSim
 
-Global eSIM travel marketplace with country/region plans, QR/SM-DP+ installation, top-ups, gift cards, referrals, and multi-language support.
+Global eSIM travel marketplace to browse and buy country/region data plans, with Apple/Google login, Apple Pay, Stripe, and Firebase.
 
-**Stack:** Flutter · Dart · Stripe · REST API
+**Stack:** Flutter · Bloc · Apple Login · Google Login · Apple Pay · Stripe · Firebase
 
 [![Google Play](https://img.shields.io/badge/Google_Play-414141?style=flat-square&logo=googleplay&logoColor=white)](https://play.google.com/store/apps/details?id=com.adevs.xsim)
 
 ### 🏥 Med Connect
 
-Multi-role healthcare app for doctors, nurses, clinics, and patients with appointments, real-time messaging, and Agora video/audio consultations.
+Multi-role healthcare app for doctors, nurses, clinics, and patients with appointments, Stripe payments, Agora video/audio consultations, and WebSocket messaging.
 
-**Stack:** Flutter · Dart · GetX · Firebase · Agora · WebSocket
+**Stack:** Flutter · GetX · Stripe · Agora · WebSocket · Firebase
 
 [![Google Play](https://img.shields.io/badge/Google_Play-414141?style=flat-square&logo=googleplay&logoColor=white)](https://play.google.com/store/apps/details?id=com.medconnect.ge.app)
 [![App Store](https://img.shields.io/badge/App_Store-0D96F6?style=flat-square&logo=appstore&logoColor=white)](https://apps.apple.com/us/app/med-connect/id6762121040)
 
 ### 🤖 Go Get A Genie
 
-AI-driven project and task manager for planning, automation, real-time collaboration, and multi-language workflows.
+AI-driven project and task manager for planning, automation, and real-time collaboration, powered by GetX, OpenAI, Firebase, and REST APIs.
 
-**Stack:** Flutter · Dart · AI · Firebase · REST API
+**Stack:** Flutter · GetX · OpenAI · Firebase · REST API
 
 [![Google Play](https://img.shields.io/badge/Google_Play-414141?style=flat-square&logo=googleplay&logoColor=white)](https://play.google.com/store/apps/details?id=com.gogetagenie.app)
 
 ### 🛒 Reparo
 
-Subscription-based service marketplace with booking, role-based dashboards, Stripe payments, Google Maps GPS tracking, AI chat, and push notifications.
+Subscription-based service marketplace connecting customers with providers via booking, maps, Stripe payments, Socket.IO, and Firebase.
 
-**Stack:** Flutter · Dart · GetX · Stripe · Google Maps · Firebase
+**Stack:** Flutter · GetX · Stripe · Socket.io · Google Maps · Firebase
 
 [![Google Play](https://img.shields.io/badge/Google_Play-414141?style=flat-square&logo=googleplay&logoColor=white)](https://play.google.com/store/apps/details?id=com.gentleman.app)
-[![App Store](https://img.shields.io/badge/App_Store-0D96F6?style=flat-square&logo=appstore&logoColor=white)](https://apps.apple.com/us/app/reparo/id6756050921)
 
 ### 🛍️ TradeBridge
 
-Dual-role e-commerce platform with buyer and seller workflows, checkout, order tracking, inventory, subscriptions, and analytics.
+Dual-role e-commerce platform with buyer and seller workflows, checkout, order tracking, JWT sessions, and Firebase notifications.
 
 **Stack:** Flutter · Dart · GetX · REST API · Firebase · JWT
 
@@ -185,17 +217,17 @@ Dual-role e-commerce platform with buyer and seller workflows, checkout, order t
 
 ### 🧾 Medix
 
-Medical management system for clinical documentation, SOP governance, emergency workflows, AI-assisted triage, and offline-first drafts.
+Medical management system for clinical documentation, SOP governance, emergency workflows, Hive offline drafts, OpenAI-assisted triage, and Firebase.
 
-**Stack:** Flutter · Dart · GetX · Firebase · Hive · AI
+**Stack:** Flutter · GetX · Hive · OpenAI · Firebase
 
 [![GitHub](https://img.shields.io/badge/GitHub-View_Project-181717?style=flat-square&logo=github)](https://github.com/MrJohir/Medix)
 
 ### 🧠 BrainGuard
 
-Privacy-focused wellness and addiction recovery app with AI coaching, habit analytics, journaling, meditation, and Stripe subscriptions.
+Privacy-focused mental wellness and addiction recovery app with OpenAI coaching over WebSockets, biometric auth, Stripe subscriptions, and GetX.
 
-**Stack:** Flutter · Dart · GetX · WebSockets · Stripe · Biometric
+**Stack:** Flutter · WebSockets · Stripe · Biometric · OpenAI · GetX
 
 [![GitHub](https://img.shields.io/badge/GitHub-View_Project-181717?style=flat-square&logo=github)](https://github.com/MrJohir/BrainGuard)
 
@@ -235,6 +267,7 @@ Privacy-focused wellness and addiction recovery app with AI coaching, habit anal
 <p align="center">
   <a href="https://devjohir.netlify.app"><img src="https://img.shields.io/badge/Portfolio-devjohir.netlify.app-2563EB?style=for-the-badge&logo=google-chrome&logoColor=white" alt="Portfolio"/></a>
   <a href="https://github.com/MrJohir"><img src="https://img.shields.io/badge/GitHub-MrJohir-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/></a>
+  <a href="https://www.linkedin.com/in/mrjohir"><img src="https://img.shields.io/badge/LinkedIn-mrjohir-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
   <a href="mailto:mdjohiruli826@gmail.com"><img src="https://img.shields.io/badge/Email-mdjohiruli826@gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"/></a>
   <a href="https://wa.me/8801751228824"><img src="https://img.shields.io/badge/WhatsApp-Chat_Now-25D366?style=for-the-badge&logo=whatsapp&logoColor=white" alt="WhatsApp"/></a>
 </p>
@@ -243,6 +276,6 @@ Privacy-focused wellness and addiction recovery app with AI coaching, habit anal
 
 **Dhaka, Bangladesh**
 
-_Open to Flutter development opportunities, collaboration, and interesting mobile product ideas._
+_Open to mobile application development opportunities, collaboration, and interesting product ideas._
 
 </div>

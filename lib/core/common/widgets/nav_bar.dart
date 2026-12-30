@@ -33,7 +33,7 @@ class NavBar extends StatelessWidget {
               child: Container(
                 padding: EdgeInsets.symmetric(
                   horizontal: isDesktop ? 18 : 14,
-                  vertical: 10,
+                  vertical: 6,
                 ),
                 decoration: BoxDecoration(
                   color: const Color(0xFF2C2416),
@@ -41,8 +41,8 @@ class NavBar extends StatelessWidget {
                   boxShadow: [
                     BoxShadow(
                       color: Colors.black.withValues(alpha: 0.22),
-                      blurRadius: 24,
-                      offset: const Offset(0, 8),
+                      // blurRadius: 2,
+                      offset: const Offset(5, 5),
                     ),
                   ],
                 ),
@@ -137,11 +137,11 @@ class NavBar extends StatelessWidget {
       color: Colors.transparent,
       child: InkWell(
         onTap: () => ScrollService.instance.scrollToContact(),
-        borderRadius: BorderRadius.circular(100),
+        borderRadius: BorderRadius.circular(24),
         child: Ink(
           decoration: BoxDecoration(
             color: AppColors.primary,
-            borderRadius: BorderRadius.circular(100),
+            borderRadius: BorderRadius.circular(24),
           ),
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
